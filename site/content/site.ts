@@ -23,7 +23,7 @@ export const CONTACT: {
   city: string;
   phones: Phone[];
 } = {
-  email: "thelab@arrioph.com",
+  email: "a.nejmi@arrioph.com",
   city: "Casablanca, MA et Paris, FR",
   /**
    * Plusieurs numeros, un par ligne.
@@ -40,14 +40,6 @@ export const CONTACT: {
     // Maroc, un appel depuis l'etranger ne passerait pas. La forme composable
     // le remplace donc par l'indicatif pays.
     { label: "Maroc", display: "+212 6 69 86 68 31", href: "+212669866831", name: "Ayman Nejmi" },
-    // Saisi +212 663-412412 : le tiret casse la composition sur certains
-    // telephones, il disparait de la forme composable.
-    {
-      label: "Maroc",
-      display: "+212 6 63 41 24 12",
-      href: "+212663412412",
-      name: "Wassim Oumbarek",
-    },
     {
       label: "France",
       display: "+33 6 66 11 12 91",
