@@ -62,7 +62,7 @@ export default function Entrance({
       setProgress(100);
       setPhase("leaving");
       document.body.classList.remove("scroll-locked");
-      window.setTimeout(() => setPhase("done"), 1100);
+      window.setTimeout(() => setPhase("done"), 600);
     };
 
     // Progression reelle : part des images deja demandees par le navigateur.
@@ -74,16 +74,16 @@ export default function Entrance({
 
       // Plancher temporel : sans lui, un chargement instantane ferait clignoter
       // la sequence sans qu'on ait le temps de lire quoi que ce soit.
-      const elapsed = Math.min(1, (Date.now() - started) / 1600);
+      const elapsed = Math.min(1, (Date.now() - started) / 600);
       setProgress(Math.round(Math.min(ratio, elapsed) * 100));
 
       if (ratio >= 1 && elapsed >= 1 && document.readyState === "complete") leave();
     }, 90);
 
     // Garde-fou : une image qui ne repond pas ne doit pas retenir le visiteur.
-    // 3s est le pire cas subi ; le cas normal sort bien avant, des que les
+    // 1,2s est le pire cas subi ; le cas normal sort bien avant, des que les
     // images sont chargees et le plancher de lisibilite ecoule.
-    const cap = window.setTimeout(leave, 3000);
+    const cap = window.setTimeout(leave, 1200);
 
     const skip = () => leave();
     window.addEventListener("keydown", skip);
@@ -107,14 +107,14 @@ export default function Entrance({
   return (
     <div
       aria-hidden
-      className={`fixed inset-0 z-[95] bg-ink transition-[clip-path] duration-[1100ms] ease-expo ${
+      className={`fixed inset-0 z-[95] bg-ink transition-[clip-path] duration-[600ms] ease-expo ${
         leaving ? "[clip-path:inset(0_0_100%_0)]" : "[clip-path:inset(0_0_0_0)]"
       }`}
     >
       {/* Le contenu remonte legerement en sortant : le rideau ne se contente
           pas de disparaitre, il emporte son contenu avec lui. */}
       <div
-        className={`flex h-full w-full flex-col justify-between p-6 transition-transform duration-[1100ms] ease-expo md:p-8 ${
+        className={`flex h-full w-full flex-col justify-between p-6 transition-transform duration-[600ms] ease-expo md:p-8 ${
           leaving ? "-translate-y-6" : "translate-y-0"
         }`}
       >
