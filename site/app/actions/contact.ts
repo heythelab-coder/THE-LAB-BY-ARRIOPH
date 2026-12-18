@@ -2,6 +2,7 @@
 
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { CONTACT } from "@/content/site";
 import { isBookable, isValidSlot } from "@/lib/booking";
 import type { ContactState, FieldName } from "@/lib/contact";
 
@@ -18,6 +19,12 @@ import type { ContactState, FieldName } from "@/lib/contact";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Expediteur par defaut. Sans domaine verifie chez Resend, seule cette adresse
+ * est acceptee, et Resend ne livre alors qu'a l'adresse du compte lui-meme.
+ */
+const DEFAULT_FROM = "4Lab <onboarding@resend.dev>";
+
 type Submission = {
   receivedAt: string;
   name: string;
@@ -33,12 +40,18 @@ type Submission = {
  * Envoi par Resend. Choisi plutot qu'un SDK : un seul appel HTTP, aucune
  * dependance a maintenir. Renvoie false plutot que de lever, pour laisser
  * les autres canaux tenter leur chance.
+ *
+ * Sans `CONTACT_TO`, le destinataire est l'adresse publique du studio : une
+ * variable oubliee ne doit jamais faire perdre une demande.
  */
 async function sendByEmail(submission: Submission): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO;
-  const from = process.env.CONTACT_FROM;
-  if (!key || !to || !from) return false;
+  if (!key) {
+    console.error("[contact] RESEND_API_KEY absente : aucun email ne peut partir");
+    return false;
+  }
+  const to = process.env.CONTACT_TO || CONTACT.email;
+  const from = process.env.CONTACT_FROM || DEFAULT_FROM;
 
   const lines = [
     `Nom       : ${submission.name}`,
@@ -65,8 +78,15 @@ async function sendByEmail(submission: Submission): Promise<boolean> {
         text: lines,
       }),
     });
+    if (!response.ok) {
+      // Cle invalide, expediteur non verifie... Sans cette trace, un formulaire
+      // qui ne livre rien ressemble a un formulaire qui marche.
+      const detail = await response.text().catch(() => "");
+      console.error(`[contact] Resend a refuse l'envoi (${response.status}) : ${detail}`);
+    }
     return response.ok;
-  } catch {
+  } catch (error) {
+    console.error(`[contact] Resend injoignable : ${error instanceof Error ? error.message : String(error)}`);
     return false;
   }
 }

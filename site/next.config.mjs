@@ -1,7 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    // L'optimiseur ne traite que les images du site.
+    remotePatterns: [],
+    localPatterns: [
+      { pathname: "/logo.png", search: "" },
+      { pathname: "/brand/**", search: "" },
+      { pathname: "/clients/**", search: "" },
+      { pathname: "/team/**", search: "" },
+      { pathname: "/work/**", search: "" },
+    ],
+    qualities: [75],
 
     // AVIF avant WebP : le navigateur prend le premier format qu'il accepte.
     // Sur les photographies du site, l'AVIF pese environ 25 % de moins que le
