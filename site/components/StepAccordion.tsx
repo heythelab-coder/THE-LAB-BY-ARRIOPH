@@ -7,13 +7,14 @@ import RevealText from "./RevealText";
 import type { Dictionary } from "@/content/dictionary";
 
 /**
- * Un seul paysage pour les trois etapes : il passe d'un etat a l'autre, de la
+ * Un seul paysage pour les quatre etapes : il passe d'un etat a l'autre, de la
  * brume bleue du debut a la prairie en fleurs. On voit le terrain changer au
- * lieu de tourner trois illustrations.
+ * lieu de tourner quatre illustrations.
  */
 const SCENES: Scene[] = [
   { top: 0.52, bottom: 1.02, amp: 0.65, hue: -0.5, riders: 1, flowers: 0 },
   { top: 0.28, bottom: 1.02, amp: 1.5, hue: 0.05, riders: 7, flowers: 18 },
+  { top: 0.42, bottom: 1.02, amp: 1.15, hue: 0.22, riders: 9, flowers: 40 },
   { top: 0.34, bottom: 1, amp: 0.95, hue: 0.4, riders: 10, flowers: 70 },
 ];
 
@@ -24,7 +25,7 @@ export default function StepAccordion({ dict }: { dict: Dictionary }) {
 
   return (
     <section id="method" data-chapter={dict.chapters.method} className="section container-lab max-w-[1200px]">
-      <RevealText as="h2" text={dict.process.title} className="t-display mb-12 max-w-[16ch]" stagger={40} />
+      <RevealText as="h2" text={dict.process.title} className="t-display mb-12 max-w-[22ch]" stagger={40} />
 
       <div className="grid gap-8 md:grid-cols-12 md:gap-12">
         <Reveal className="relative h-[300px] overflow-hidden rounded-[20px] md:order-2 md:col-span-7 md:h-[560px]">

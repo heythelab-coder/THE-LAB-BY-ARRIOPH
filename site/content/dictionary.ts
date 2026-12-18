@@ -117,7 +117,7 @@ export const en = {
   quote:
     "Brands are never finished. Customers evolve, markets evolve, and last year's right answer loses its value without warning. AI helps us see the change sooner. People decide how to respond.",
   process: {
-    title: "Discover. Experiment. Evolve.",
+    title: "Discover. Experiment. Build. Evolve.",
     exampleLabel: "For example",
     steps: [
       {
@@ -131,9 +131,14 @@ export const en = {
         example: "Is the delivery cost disclosed too late? Half of visitors now see it on the product page.",
       },
       {
+        title: "Build",
+        body: "What the evidence supports, we build to last: the website, the campaign, the content or the internal system. Investment follows proof, so the budget goes to what customers have already responded to.",
+        example: "If conversion improves, the delivery cost is built into every product page. If not, that cause is ruled out.",
+      },
+      {
         title: "Evolve",
-        body: "We analyze the results, document what was learned and adapt the strategy. An unsuccessful test has value too: it prevents a larger investment in the wrong direction. The cycle then continues.",
-        example: "If conversion improves, the change applies to all. If not, that cause is ruled out and the analysis moves on.",
+        body: "We measure performance over time, document what was learned and adapt the strategy as customers and markets change. Each result opens the next question, and the cycle continues.",
+        example: "Once the delivery step is resolved, attention turns to the next obstacle: customers who buy once and never return.",
       },
     ],
   },

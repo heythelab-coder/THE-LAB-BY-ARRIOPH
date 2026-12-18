@@ -2,14 +2,14 @@ import Reveal from "./Reveal";
 import RevealText from "./RevealText";
 import type { Dictionary } from "@/content/dictionary";
 
-/** La methode en trois colonnes, avec un meme exemple suivi d'etape en etape. */
+/** La methode en quatre colonnes, avec un meme exemple suivi d'etape en etape. */
 export default function StepList({ dict }: { dict: Dictionary }) {
   const { title, exampleLabel, steps } = dict.process;
 
   return (
     <section id="method" data-chapter={dict.chapters.method} className="section container-lab">
-      <RevealText as="h2" text={title} className="t-display max-w-[16ch]" stagger={40} />
-      <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+      <RevealText as="h2" text={title} className="t-display max-w-[22ch]" stagger={40} />
+      <ol className="mt-12 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
         {steps.map((step, i) => (
           <Reveal as="li" key={step.title} delay={i * 90} className="flex flex-col border-t-2 border-paper pt-5">
             <h3 className="t-h3">{step.title}</h3>
