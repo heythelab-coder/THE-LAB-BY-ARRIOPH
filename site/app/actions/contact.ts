@@ -24,7 +24,6 @@ type Submission = {
   email: string;
   company: string;
   projectType: string;
-  budget: string;
   message: string;
   date: string;
   slot: string;
@@ -46,7 +45,6 @@ async function sendByEmail(submission: Submission): Promise<boolean> {
     `Email     : ${submission.email}`,
     `Société   : ${submission.company || "—"}`,
     `Prestation: ${submission.projectType || "—"}`,
-    `Budget    : ${submission.budget || "—"}`,
     `Rendez-vous: ${submission.date ? `${submission.date} à ${submission.slot}` : "non demandé"}`,
     "",
     submission.message,
@@ -153,7 +151,6 @@ export async function submitContact(
     email,
     company: read("company"),
     projectType: read("projectType"),
-    budget: read("budget"),
     message,
     date,
     slot,

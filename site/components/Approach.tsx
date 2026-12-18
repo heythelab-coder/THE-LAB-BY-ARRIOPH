@@ -1,84 +1,49 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
 import RevealText from "./RevealText";
-import Parallax from "./Parallax";
-import VideoPanel from "./VideoPanel";
 import type { Dictionary } from "@/content/dictionary";
+
+/** Un signe anime par verbe : capter, bifurquer, pousser. */
+const ICONS = [
+  <svg key="learn" viewBox="0 0 64 64" fill="none" className="h-16 w-16">
+    <circle cx="32" cy="32" r="6" fill="#0a5fd0" />
+    {[0, 1, 2].map((i) => (
+      <circle key={i} cx="32" cy="32" r="28" stroke="#0a5fd0" strokeWidth="2" className="sign-pulse" style={{ animationDelay: `${i * -1.1}s` }} />
+    ))}
+  </svg>,
+  <svg key="adapt" viewBox="0 0 64 64" fill="none" className="h-16 w-16">
+    <path d="M4 32C22 32 24 12 60 12M4 32H60M4 32C22 32 24 52 60 52" stroke="currentColor" strokeOpacity=".18" strokeWidth="2" strokeLinecap="round" />
+    <path d="M4 32C22 32 24 12 60 12" stroke="#0c9a50" strokeWidth="4" strokeLinecap="round" pathLength={1} className="sign-route" />
+    <path d="M4 32H60" stroke="#0c9a50" strokeWidth="4" strokeLinecap="round" pathLength={1} className="sign-route" style={{ animationDelay: "-4s" }} />
+    <path d="M4 32C22 32 24 52 60 52" stroke="#0c9a50" strokeWidth="4" strokeLinecap="round" pathLength={1} className="sign-route" style={{ animationDelay: "-2s" }} />
+  </svg>,
+  <svg key="convert" viewBox="0 0 64 64" fill="none" className="h-16 w-16">
+    <path d="M32 62C32 50 32 44 32 28" stroke="#0c9a50" strokeWidth="3" strokeLinecap="round" pathLength={1} className="sign-stem" />
+    <g className="sign-bloom">
+      {[0, 72, 144, 216, 288].map((a) => (
+        <circle key={a} cx="32" cy="13" r="8" fill="#ff8f5a" transform={`rotate(${a} 32 24)`} />
+      ))}
+      <circle cx="32" cy="24" r="6" fill="#ffd23f" />
+    </g>
+  </svg>,
+];
 
 export default function Approach({ dict }: { dict: Dictionary }) {
   return (
-    <section id="studio" data-chapter={dict.chapters.studio} className="container-lab pt-16">
-      {/* Hauteur MINIMALE et non fixe : la colonne de gauche porte desormais
-          les trois situations en plus du texte. A hauteur fixe, le depassement
-          serait sorti du cadre au lieu de pousser la section. */}
-      <div className="grid gap-10 md:min-h-[760px] md:grid-cols-12 md:gap-8">
-        <Reveal className="flex flex-col justify-center md:col-span-6 md:pr-10">
-          <p className="eyebrow border-t border-line pt-4">{dict.approach.eyebrow}</p>
+    <section id="studio" data-chapter={dict.chapters.studio} className="container-lab max-w-[1200px] py-20 md:py-28">
+      <RevealText as="h2" text={dict.approach.title} className="t-display max-w-[18ch]" stagger={40} />
+      <Reveal delay={150}>
+        <p className="t-lead mt-6 max-w-[56ch] text-paper/60">{dict.approach.body}</p>
+      </Reveal>
 
-          <RevealText
-            as="h2"
-            text={dict.approach.title}
-            className="t-display mt-6"
-            stagger={40}
-          />
-
-          {/* Mesure limitee a ~58 caracteres : au-dela, l'oeil perd la ligne. */}
-          <div className="mt-7 max-w-[58ch] text-paper/70">
-            <p className="t-prose">{dict.approach.p1}</p>
-          </div>
-
-          {/* Les trois situations. Un visiteur ne se reconnait pas dans un
-              intitule de prestation, il se reconnait dans un moment : « je
-              lance », « j'ouvre une offre », « je change d'echelle ». C'est
-              aussi ce qui laisse la porte ouverte aux entreprises installees
-              sans avoir a l'ecrire noir sur blanc.
-              Filet a gauche plutot que puce : la liste se lit comme une suite
-              de cas, pas comme un argumentaire. */}
-          <ul className="mt-7 max-w-[58ch] space-y-3 border-l border-line pl-5">
-            {dict.approach.situations.map((situation) => (
-              <li key={situation.label}>
-                <p className="t-body font-medium">{situation.label}</p>
-                <p className="t-meta mt-1 text-paper/55">{situation.body}</p>
-              </li>
-            ))}
-          </ul>
-
-          <p className="t-prose mt-7 max-w-[58ch] text-paper/70">{dict.approach.outcome}</p>
-
-          <div className="mt-10 flex items-center gap-3 border-t border-line pt-6">
-            <Image
-              src="/logo.png"
-              alt=""
-              width={40}
-              height={40}
-              style={{ width: 40, height: 40 }}
-              className="rounded-full object-cover"
-            />
-            <div>
-              <p className="t-body font-medium">{dict.approach.name}</p>
-              <p className="t-meta mt-0.5 text-paper/55">{dict.approach.role}</p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Le visuel deborde volontairement d'une colonne : une image calee
-            pile sur la grille reste sage, un debord signe la composition. */}
-        <Reveal
-          delay={120}
-          className="md:col-span-6 md:col-start-8 md:-mr-8 md:h-full lg:-mr-16 xl:-mr-[calc(50vw-720px)]"
-        >
-          {/* `mask-fade-inset` decoupe le media sur son bord interieur et vers
-              le bas : il se fond dans la page au lieu de s'y poser en
-              rectangle. Le fond sombre est masque avec lui — c'est pour ca
-              qu'on masque le conteneur et non la video seule. */}
-          <Parallax
-            amount={8}
-            className="mask-fade-inset aspect-[4/5] w-full bg-[#0b1020] on-media md:aspect-auto md:h-full"
-          >
-            <VideoPanel src="/video/approach.mp4" />
-          </Parallax>
-        </Reveal>
-      </div>
+      <ul className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
+        {dict.approach.pillars.map((pillar, i) => (
+          <Reveal as="li" key={pillar.label} delay={i * 110}>
+            <span aria-hidden>{ICONS[i]}</span>
+            <h3 className="t-h3 mt-6">{pillar.label}</h3>
+            <p className="t-prose mt-2 max-w-[38ch] text-paper/60">{pillar.body}</p>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import { SeaHeader } from "@/components/PageHeader";
 import WorkIndex from "@/components/WorkIndex";
 import ClosingCta from "@/components/ClosingCta";
 import { PROJECTS } from "@/content/projects";
@@ -33,18 +33,13 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
 
   return (
     <>
-      <PageHeader
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        intro={copy.intro}
-        count={String(PROJECTS.length).padStart(2, "0")}
-      />
+      <SeaHeader title={copy.title} intro={copy.intro} />
 
       <section className="container-lab pb-16">
         <WorkIndex locale={locale} allLabel={dict.work.allFilter} viewLabel={dict.work.view} />
       </section>
 
-      <ClosingCta dict={dict} locale={locale} />
+      <ClosingCta plain dict={dict} locale={locale} />
     </>
   );
 }

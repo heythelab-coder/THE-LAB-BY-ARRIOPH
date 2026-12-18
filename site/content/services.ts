@@ -1,177 +1,176 @@
 import type { Locale } from "./dictionary";
 
 /**
- * Expertises du studio.
+ * Les sept expertises.
  *
- * A ne pas confondre avec la METHODE (Ecoute, Diagnostic, Formulation,
- * Lancement), qui vit dans `dictionary.ts` sous `process`. La methode dit
- * COMMENT une mission avance dans le temps ; les expertises ci-dessous disent
- * SUR QUOI on travaille. La version precedente decalquait les deux l'une sur
- * l'autre — quatre prestations pour quatre etapes — ce qui laissait croire
- * qu'une mission devait forcement passer par les quatre.
+ * Elles disent SUR QUOI on travaille ; la methode (`process` dans
+ * `dictionary.ts`) dit COMMENT. Chacune s'ouvre sur la question que se pose un
+ * dirigeant, pas sur le nom du metier, et se ferme sur ce qui la relie aux
+ * autres : on vend un partenariat, pas un catalogue.
  *
- * Meme discipline que les projets : ce qui est neutre (identifiant, numero) est
- * declare une fois, seul le texte est localise.
- *
- * Chaque resume repond a deux questions dans l'ordre : a quel besoin
- * l'expertise repond, puis ce qu'on fait concretement. Les livrables disent ce
- * que le client recoit. C'est ce triptyque qui permet de reconnaitre son propre
- * cas au lieu de lire une categorie.
+ * `id` sert d'ancre : l'accueil y renvoie depuis ses problemes.
  */
 
 export type ServiceCopy = {
   title: string;
-  /** Le besoin d'abord, ce qu'on fait ensuite. */
+  /** La question du dirigeant. */
+  need: string;
   summary: string;
-  /** Ce que le client recoit concretement. */
+  /** Ce qui relie cette expertise aux autres. */
+  link: string;
   deliverables: string[];
 };
 
 export type Service = {
   id: string;
   n: string;
-  fr: ServiceCopy;
   en: ServiceCopy;
 };
 
 export const SERVICES: Service[] = [
   {
-    id: "strategie",
+    id: "strategy",
     n: "01",
-    fr: {
-      title: "Stratégie de marque",
-      summary:
-        "Si vous n'arrivez pas à résumer ce que vous vendez, chaque affiche, chaque page et chaque post devra le réexpliquer. Et ça coûte cher. On décide ce que la marque défend, à qui elle parle d'abord, et pourquoi on la choisirait elle. Puis on l'écrit noir sur blanc.",
-      deliverables: [
-        "Marché et concurrents",
-        "Ce que vous défendez, écrit",
-        "Votre histoire",
-        "Messages clés",
-        "Votre façon de parler",
-      ],
-    },
     en: {
-      title: "Brand strategy",
+      title: "Brand Intelligence & Strategy",
+      need: "Why should customers choose us?",
       summary:
-        "If you cannot sum up what you sell, every poster, every page and every post has to explain it again. That gets expensive. We decide what the brand stands for, who it speaks to first, and why anyone would pick you. Then we put it in writing.",
+        "When a leadership team gives three different answers, customers retain none. We study the market, the competition and the people who buy, then define what the brand stands for and where growth should come from.",
+      link: "Provides the hypotheses the other capabilities test.",
       deliverables: [
-        "Market and competitors",
-        "What you stand for, written",
-        "Your story",
-        "Key messages",
-        "How you speak",
+        "Brand positioning",
+        "Business and market analysis",
+        "Customer intelligence",
+        "Competitive intelligence",
+        "Consumer behavior research",
+        "Growth strategy",
+        "Opportunity identification",
+        "Strategic consulting",
       ],
     },
   },
   {
-    id: "identite",
+    id: "experiences",
     n: "02",
-    fr: {
-      title: "Identité visuelle",
-      summary:
-        "Une marque qu'on reconnaît coûte moins cher à faire connaître. On dessine le signe, on choisit les caractères et les couleurs, on cale la façon de photographier. Puis on écrit les règles, assez clairement pour que quelqu'un d'autre les applique sans tout déformer.",
-      deliverables: [
-        "Nom",
-        "Logo et ses versions",
-        "Caractères et couleurs",
-        "Direction photo",
-        "Règles d'usage",
-      ],
-    },
     en: {
-      title: "Visual identity",
+      title: "Digital Experiences",
+      need: "Why do visitors leave without buying?",
       summary:
-        "A brand people recognise costs less to make known. We draw the mark, pick the type and the colours, set how things get photographed. Then we write the rules, clearly enough that someone else can follow them without bending everything out of shape.",
+        "A website begins to create value the day it goes live, because that is when it starts to reveal how customers behave. We design it, build it and improve it continuously on the basis of that evidence.",
+      link: "Where most experiments take place.",
       deliverables: [
-        "Name",
-        "Logo and its versions",
-        "Type and colours",
-        "Photo direction",
-        "Rules of use",
+        "Website design and development",
+        "E-commerce experiences",
+        "UX/UI design",
+        "Landing pages",
+        "Customer journey optimization",
+        "Conversion rate optimization",
+        "Personalization",
+        "Continuous website experimentation",
       ],
     },
   },
   {
-    id: "digital",
+    id: "creative",
     n: "03",
-    fr: {
-      title: "Site et présence en ligne",
-      summary:
-        "C'est là qu'on vous juge, souvent avant même de vous parler. On dessine et on code le site, avec des blocs réutilisables pour que votre équipe ajoute une page sans avoir à nous rappeler.",
-      deliverables: [
-        "Site ou plateforme",
-        "Blocs réutilisables",
-        "Textes des pages",
-        "Référencement et statistiques",
-        "Passation et prise en main",
-      ],
-    },
     en: {
-      title: "Site and online presence",
+      title: "Creative & Content",
+      need: "Why does our brand go unnoticed?",
       summary:
-        "This is where you get judged, often before anyone talks to you. We design and code the site, with reusable blocks so your team can add a page without calling us back.",
+        "Publishing more has little effect when everything looks alike. We define a distinctive idea, give it a recognizable form and produce it to a high standard. AI widens the range of options. Creative judgment selects the right one.",
+      link: "Gives every channel something worth saying.",
       deliverables: [
-        "Site or platform",
-        "Reusable blocks",
-        "Page copy",
-        "Search visibility and stats",
-        "Handover and training",
+        "Creative direction",
+        "Brand identity",
+        "Content strategy",
+        "Social media management",
+        "Campaign concepts",
+        "Photography and video production",
+        "AI-assisted creative production",
+        "Creative experimentation",
       ],
     },
   },
   {
-    id: "contenus",
+    id: "acquisition",
     n: "04",
-    fr: {
-      title: "Photo, vidéo et contenus",
-      summary:
-        "Une identité ne se voit que dans ce qu'elle publie. On shoote, on monte, on écrit. Et on tient le calendrier qui évite la page blanche du lundi matin.",
-      deliverables: [
-        "Direction artistique",
-        "Shooting photo et vidéo",
-        "Calendrier de publication",
-        "Posts et adaptations",
-        "Gabarits à réutiliser",
-      ],
-    },
     en: {
-      title: "Photo, film and content",
+      title: "Acquisition & Performance",
+      need: "What does our media budget really return?",
       summary:
-        "An identity only shows up in what it publishes. We shoot, we edit, we write. And we hold the calendar that keeps Monday morning from being a blank page.",
+        "A low cost per click means little if the customer never buys. We measure value from first impression to repeat purchase, and direct investment to the channels that generate profitable growth.",
+      link: "Brings the audiences that experiments rely on.",
       deliverables: [
-        "Art direction",
-        "Photo and film shoots",
-        "Publishing calendar",
-        "Posts and adaptations",
-        "Templates to reuse",
+        "Paid media",
+        "Meta Ads",
+        "Google Ads",
+        "Funnel optimization",
+        "Retargeting",
+        "Customer acquisition",
+        "Retention strategies",
+        "Performance analytics",
       ],
     },
   },
   {
-    id: "activation",
+    id: "search",
     n: "05",
-    fr: {
-      title: "Campagne de lancement",
+    en: {
+      title: "Search & Discovery",
+      need: "Are we visible where decisions begin?",
       summary:
-        "Un lancement que personne ne voit n'est pas un lancement. On trouve l'idée, on l'adapte à chaque support, on mobilise les relais et les créateurs qui parlent déjà à vos clients. Puis on regarde ce qui a marché.",
+        "Customers once compared a page of links. Many now ask an AI assistant, which names only a few companies. We structure your content so that search engines and AI assistants understand what you do and when you are relevant.",
+      link: "What customers search for informs the strategy.",
       deliverables: [
-        "Idée de campagne",
-        "Adaptations par support",
-        "Collaborations créateurs",
-        "Événement et terrain",
-        "Bilan et ajustements",
+        "Search engine optimization (SEO)",
+        "Answer engine optimization (AEO)",
+        "Generative engine optimization (GEO)",
+        "AI search visibility",
+        "Content architecture",
+        "Organic discovery",
+        "Brand authority",
       ],
     },
+  },
+  {
+    id: "ai",
+    n: "06",
     en: {
-      title: "Launch campaign",
+      title: "AI & Intelligent Workflows",
+      need: "Where is our teams' time being lost?",
       summary:
-        "A launch nobody sees is not a launch. We find the idea, adapt it to each surface, and bring in the partners and creators who already talk to your customers. Then we look at what actually worked.",
+        "We begin with how your teams work, before recommending any tool. We then automate repetitive tasks, connect systems that operate in isolation and train the people who will use them.",
+      link: "Frees capacity for higher-value work.",
       deliverables: [
-        "Campaign idea",
-        "Adaptations per surface",
-        "Creator collaborations",
-        "Events and on the ground",
-        "Review and adjustments",
+        "AI agents and multi-agent workflows",
+        "Business process automation",
+        "Marketing automation",
+        "CRM integration",
+        "Custom AI workflows",
+        "Internal knowledge systems",
+        "AI implementation and consulting",
+        "Team training and adoption",
+      ],
+    },
+  },
+  {
+    id: "experimentation",
+    n: "07",
+    en: {
+      title: "Experimentation & Intelligence",
+      need: "How do we know this is the right decision?",
+      summary:
+        "Seniority is not evidence. We turn differing opinions into structured tests, define the criteria for success in advance and document every outcome.",
+      link: "Connects the others: every result returns here.",
+      deliverables: [
+        "A/B testing",
+        "Customer behavior analysis",
+        "Performance monitoring",
+        "Experiment design",
+        "Offer testing",
+        "Creative testing",
+        "Customer journey testing",
+        "Continuous optimization",
       ],
     },
   },

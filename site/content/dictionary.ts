@@ -1,238 +1,111 @@
-export const locales = ["fr", "en"] as const;
+export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "fr";
+export const defaultLocale: Locale = "en";
 
-export type Dictionary = typeof fr;
+export type Dictionary = typeof en;
 
-export const fr = {
+export const en = {
   meta: {
-    title: "4Lab, laboratoire de lancement de marque",
+    title: "4Lab, the living internet agency",
     description:
-      "On construit des marques : le nom, l'image, le site, les photos et les films. Pour ceux qui se lancent, et pour ceux qui ouvrent un nouveau chapitre.",
-  },
-  nav: {
-    work: "Projets",
-    services: "Services",
-    studio: "Studio",
-    contact: "Contact",
-    menu: "Menu",
-    close: "Fermer",
-    skip: "Aller au contenu principal",
-  },
-  hero: {
-    line1: "Les marques ne naissent pas.",
-    line2: "Elles se formulent.",
-    // La signature est évocatrice : la ligne qui suit doit dire concrètement
-    // ce qu'on fait, sinon le visiteur repart avec une jolie phrase et
-    // aucune idée de ce qu'il peut nous demander.
-    subtitle:
-      "On construit des marques, de la première idée jusqu'à ce qui se voit : le nom, l'image, le site, les photos, les films. Les mêmes personnes décident et fabriquent.",
-    primary: "Parlons de votre projet",
-    secondary: "Voir les projets",
-    tagline: "Laboratoire de lancement de marque",
-    scroll: "Faire défiler",
-  },
-  entrance: {
-    skip: "Appuyez sur une touche ou cliquez pour passer l'introduction.",
-  },
-  chapters: {
-    opening: "Ouverture",
-    studio: "Le studio",
-    work: "Projets",
-    method: "Méthode",
-    contact: "Contact",
-  },
-  approach: {
-    eyebrow: "CE QU'ON FAIT",
-    title: "Là où une marque\nprend forme.",
-    p1: "Se lancer, sortir une nouvelle offre, attaquer un marché : tout se décide en quelques semaines, et une décision de travers en abîme trois autres. On les prend avec vous, et c'est nous qui fabriquons derrière.",
-    /**
-     * Trois situations plutôt qu'une liste de prestations : le visiteur se
-     * reconnaît dans un moment, pas dans un intitulé de service. C'est aussi
-     * ce qui ouvre la porte aux entreprises installées sans avoir à écrire
-     * « on travaille aussi avec les grandes marques ».
-     */
-    situations: [
-      {
-        label: "Construire et lancer une marque",
-        body: "Vous partez d'une idée, parfois d'un nom. On trouve ce que vous défendez, on lui dessine un visage, et on le met en ligne.",
-      },
-      {
-        label: "Lancer une nouvelle offre",
-        body: "La marque tourne déjà. Il faut faire de la place au nouveau sans casser ce qui marche.",
-      },
-      {
-        label: "Ouvrir un nouveau chapitre",
-        body: "Nouveau marché, nouveau public, changement d'échelle. On reprend ce qui coince, on garde ce qui tient.",
-      },
-    ],
-    outcome:
-      "Au bout : on comprend ce que vous vendez en une phrase, votre marque se reconnaît d'une affiche à un post, et vous avez de quoi parler à vos premiers clients sans bricoler.",
-    name: "4Lab",
-    role: "Laboratoire de lancement de marque",
-  },
-  clients: {
-    eyebrow: "CLIENTS & PARTENAIRES",
-    cta: "ET VOUS ?",
-  },
-  work: {
-    eyebrow: "SÉLECTION",
-    title: "Projets",
-    all: "Voir tous les projets",
-    allFilter: "Tous",
-    view: "Voir",
-  },
-  quote:
-    "Un logo ne sauve pas une marque. Ce qui la tient, ce sont les décisions prises avant de dessiner quoi que ce soit. On écoute, on tranche, on fabrique, puis on regarde ce que les gens en font.",
-  process: {
-    eyebrow: "MÉTHODE",
-    // La méthode et les expertises sont deux choses différentes. Ce bloc
-    // décrit COMMENT on avance ; les expertises (stratégie, identité,
-    // digital, contenus, activation) vivent dans `content/services.ts`.
-    title: "Comment on travaille.",
-    steps: [
-      {
-        n: "01",
-        title: "Écoute",
-        body: "Une séance, sans engagement et sans devis. Vous racontez le projet tel qu'il est, pas la version présentable. On pose des questions, on prend des notes. À la sortie, vous savez si on est les bons, et nous aussi.",
-        tags: ["Séance d'écoute", "Sans engagement", "Aucun devis"],
-      },
-      {
-        n: "02",
-        title: "Diagnostic",
-        body: "On regarde le terrain : qui vend la même chose, à quel prix, avec quels arguments, et ce que vos clients pensent déjà de vous. C'est là-dessus qu'on s'appuie ensuite, pas sur une intuition.",
-        tags: ["Terrain", "Concurrence", "Ce qui est en jeu"],
-      },
-      {
-        n: "03",
-        title: "Formulation",
-        body: "On écrit ce que vous défendez, on choisit un nom s'il en faut un, on dessine l'image qui va avec. On montre tôt, souvent, et à voix haute. Vous voyez les pistes qu'on jette autant que celles qu'on garde.",
-        tags: ["Nom", "Ce que vous défendez", "Identité"],
-      },
-      {
-        n: "04",
-        title: "Lancement",
-        body: "On met en ligne, on tourne les images, on lance la campagne. Puis on regarde ce qui prend et ce qui ne prend pas, et on ajuste. Un lancement n'est pas une livraison, c'est un début.",
-        tags: ["Site", "Photo et vidéo", "Campagne"],
-      },
-    ],
-  },
-  faq: {
-    eyebrow: "QUESTIONS FRÉQUENTES",
-    title: "FAQ",
-    items: [
-      {
-        q: "Vous faites quoi, exactement ?",
-        a: "On trouve ce que votre marque défend, on lui dessine une image, on construit le site, et on produit les photos, les films et les publications qui la font exister. Selon d'où vous partez, on prend tout ou juste ce qui manque.",
-      },
-      {
-        q: "À qui ça s'adresse ?",
-        a: "Beaucoup de fondateurs et de jeunes boîtes, parce que c'est là que tout se joue d'un coup. Et des entreprises installées qui sortent une offre, attaquent un marché ou changent d'échelle. Ce n'est pas une question de taille, c'est une question de moment.",
-      },
-      {
-        q: "Faut-il tout refaire pour travailler avec vous ?",
-        a: "Non. Parfois on reprend la marque depuis le début, parfois on fait juste un site, une identité ou une campagne. On commence par regarder ce qui tient, et on ne touche qu'à ce qui bloque.",
-      },
-      {
-        q: "Comment se passe le premier échange ?",
-        a: "Une séance d'écoute d'une trentaine de minutes. Pas besoin de brief, ni de budget arrêté, ni de deck. Vous racontez le projet, on pose des questions. Aucun devis n'est envoyé à ce stade.",
-      },
-      {
-        q: "Combien ça coûte ?",
-        a: "Ça dépend de ce qu'on lance et de ce qui existe déjà. On décide ensemble de ce qu'on fait après le premier échange, et le prix porte là-dessus, pas sur un catalogue.",
-      },
-      {
-        q: "Qu'est-ce qu'Arrioph apporte ?",
-        a: "Arrioph est notre partenaire sur le conseil. Quand un projet dépasse la marque et touche à l'organisation ou aux outils, on s'appuie sur eux plutôt que de faire semblant.",
-      },
-    ],
-  },
-  cta: {
-    eyebrow: "PROCHAINE ÉTAPE",
-    availability: "Prochaine disponibilité :",
-    title: "Racontez-nous ce que vous construisez.",
-    body: "Pas besoin de brief. Une séance d'écoute d'une trentaine de minutes, sans engagement, pour comprendre où vous en êtes et si on peut aider.",
-    button: "Parlons de votre projet",
-  },
-  footer: {
-    pagesLabel: "Pages",
-    socialsLabel: "Réseaux",
-    contactLabel: "Contact",
-    rights: "Tous droits réservés.",
-    blurb:
-      "On construit des marques : le nom, l'image, le site, les photos et les films. Pour ceux qui se lancent, et pour ceux qui ouvrent un nouveau chapitre.",
-    backToTop: "Haut de page ↑",
-    pages: [
-      { label: "Accueil", href: "" },
-      { label: "Projets", href: "/work" },
-      { label: "Services", href: "/services" },
-      { label: "Studio", href: "/studio" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-};
-
-export const en: Dictionary = {
-  meta: {
-    title: "4Lab, brand launch lab",
-    description:
-      "We build brands: the name, the look, the site, the photos and the films. For people starting out, and for those opening a new chapter.",
+      "4Lab turns every digital interaction into an opportunity to learn, adapt and convert. We uncover what customers need, then test better ways to turn that insight into growth.",
   },
   nav: {
     work: "Work",
-    services: "Services",
-    studio: "Studio",
+    services: "Capabilities",
+    studio: "Approach",
     contact: "Contact",
     menu: "Menu",
     close: "Close",
     skip: "Skip to main content",
   },
   hero: {
-    line1: "Brands aren't born.",
-    line2: "They're formulated.",
+    title: "The living\ninternet agency",
     subtitle:
-      "We build brands, from the first idea to the thing people actually see: the name, the look, the site, the photos, the films. The same people decide and make.",
-    primary: "Let's talk about your project",
-    secondary: "View work",
-    tagline: "Brand launch lab",
-    scroll: "Scroll",
+      "4Lab turns every digital interaction into an opportunity to learn, adapt and convert. We uncover what customers need, then test better ways to turn that insight into growth.",
+    primary: "Schedule a conversation",
+    secondary: "Discover our method",
+    tagline: "The living internet agency",
+    learnIdle: "This landscape learns from you. Move, click.",
+    learnOne: "This landscape has learned 1 gesture from you.",
+    learnMany: "This landscape has learned {n} gestures from you.",
   },
   entrance: {
     skip: "Press any key or click to skip the intro.",
   },
   chapters: {
     opening: "Opening",
-    studio: "The studio",
+    studio: "Belief",
+    needs: "Problems",
     work: "Work",
     method: "Method",
+    partnerships: "Partnerships",
     contact: "Contact",
   },
   approach: {
-    eyebrow: "WHAT WE DO",
-    title: "Where a brand\ntakes shape.",
-    p1: "Launching, putting out a new offer, going after a market: it all gets decided in a few weeks, and one decision off course wrecks three others. We make them with you, and we build what comes after.",
-    situations: [
+    title: "Is this still the right thing to do?",
+    body: "Most companies operate on decisions made months or years ago. Many were sound at the time. Since then, customers, competitors and the ways people discover a brand have all moved. We reopen the question, and answer it with evidence.",
+    pillars: [
       {
-        label: "Build and launch a brand",
-        body: "You start with an idea, sometimes a name. We work out what you stand for, give it a face, and put it online.",
+        label: "Learn",
+        body: "A customer who reads your delivery terms three times and leaves has told you something. We identify these signals across every touchpoint and establish what they mean for the business.",
       },
       {
-        label: "Launch a new offer",
-        body: "The brand is already running. The new thing needs room without breaking what works.",
+        label: "Adapt",
+        body: "Each insight leads to several possible responses: a clearer promise, a different journey, a revised offer. Customer behavior determines which one deserves investment.",
       },
       {
-        label: "Open a new chapter",
-        body: "New market, new crowd, a change of scale. We reopen what is stuck and keep what holds.",
+        label: "Convert",
+        body: "What improves results is extended. What does not tells us which assumption to revisit. In both cases, the next decision starts from better knowledge.",
       },
     ],
-    outcome:
-      "At the end: people get what you sell in one sentence, your brand is recognisable from a poster to a post, and you have enough to talk to your first customers without winging it.",
-    name: "4Lab",
-    role: "Brand launch lab",
+  },
+  test: {
+    title: "What if what works could work better?",
+    body: "One online store, three arguments. Visitors respond to the one that addresses their main concern, and the experience gradually gives it priority.",
+    prompt: "What matters most to your customers today?",
+    routes: ["Next-day delivery", "Free returns", "Best price"],
+    note: "This is a simulation, not client data. Change the priority and the system has to learn again. Markets shift in the same way, without notice.",
+  },
+  needs: {
+    title: "The business issues we address",
+    body: "We start with the commercial issue. The right combination of capabilities follows from it.",
+    items: [
+      {
+        q: "Traffic is growing. Revenue is not.",
+        a: "We locate the point where customers hesitate, then test what resolves it: the message, the journey, the offer or the checkout.",
+        link: "Digital Experiences",
+        id: "experiences",
+      },
+      {
+        q: "Acquisition costs more each quarter.",
+        a: "Media settings explain only part of it. We examine the message, the landing experience and the reasons customers return, then move investment accordingly.",
+        link: "Acquisition & Performance",
+        id: "acquisition",
+      },
+      {
+        q: "Our brand is hard to tell apart.",
+        a: "We compare what the company says about itself with what customers value in it. The strongest position is often found in the gap between the two.",
+        link: "Brand Intelligence & Strategy",
+        id: "strategy",
+      },
+      {
+        q: "Customers now ask AI. Are we part of the answer?",
+        a: "We structure what search engines and AI assistants can read, understand and cite about your company, so that you appear when a decision is being made.",
+        link: "Search & Discovery",
+        id: "search",
+      },
+      {
+        q: "Skilled teams are absorbed by repetitive work.",
+        a: "Reporting, follow-up, catalog updates: we identify what can be automated reliably, and return your teams' time to the work that requires judgment.",
+        link: "AI & Intelligent Workflows",
+        id: "ai",
+      },
+    ],
   },
   clients: {
     eyebrow: "CLIENTS & PARTNERS",
-    cta: "YOU NEXT?",
+    cta: "WORK WITH US",
   },
   work: {
     eyebrow: "SELECTED",
@@ -242,93 +115,154 @@ export const en: Dictionary = {
     view: "View",
   },
   quote:
-    "A logo does not save a brand. What holds it together are the decisions made before anyone draws anything. We listen, we decide, we make, then we watch what people do with it.",
+    "Brands are never finished. Customers evolve, markets evolve, and last year's right answer loses its value without warning. AI helps us see the change sooner. People decide how to respond.",
   process: {
-    eyebrow: "METHOD",
-    title: "How we work.",
+    title: "Discover. Experiment. Evolve.",
+    exampleLabel: "For example",
     steps: [
       {
-        n: "01",
-        title: "Intake",
-        body: "One session, no commitment and no quote. You tell us the project as it is, not the presentable version. We ask questions, we take notes. By the end, you know whether we're the right fit, and so do we.",
-        tags: ["Listening session", "No commitment", "No quote"],
+        title: "Discover",
+        body: "We study the business as a whole: customers, objectives, positioning, resources, technology and performance. We identify friction, risks and opportunities that remain unexplored.",
+        example: "An online store attracts qualified visitors, yet many abandon their basket at the delivery step.",
       },
       {
-        n: "02",
-        title: "Diagnostic",
-        body: "We look at the ground: who sells the same thing, at what price, with what arguments, and what your customers already think of you. That is what we build on, not a hunch.",
-        tags: ["Legwork", "Competition", "What is at stake"],
+        title: "Experiment",
+        body: "Each insight becomes a hypothesis with a measurable objective. We develop alternatives and test them with real customers, at a controlled scale.",
+        example: "Is the delivery cost disclosed too late? Half of visitors now see it on the product page.",
       },
       {
-        n: "03",
-        title: "Formulation",
-        body: "We write down what you stand for, pick a name if you need one, and draw the look that goes with it. We show early, often, and out loud. You see the routes we bin as clearly as the ones we keep.",
-        tags: ["Name", "What you stand for", "Identity"],
-      },
-      {
-        n: "04",
-        title: "Release",
-        body: "We put it online, shoot the images, run the campaign. Then we watch what lands and what does not, and adjust. A launch is not a delivery, it is a start.",
-        tags: ["Site", "Photo and video", "Campaign"],
+        title: "Evolve",
+        body: "We analyze the results, document what was learned and adapt the strategy. An unsuccessful test has value too: it prevents a larger investment in the wrong direction. The cycle then continues.",
+        example: "If conversion improves, the change applies to all. If not, that cause is ruled out and the analysis moves on.",
       },
     ],
+  },
+  partnerships: {
+    title: "Two partnership models",
+    body: "The distinction is who executes. Both models are built around your business objectives, and priorities adapt as performance and opportunities evolve.",
+    includes: "Scope",
+    compare: "Compare both models",
+    models: [
+      {
+        name: "Advisory partnership",
+        forWho: "For companies with an internal team that needs strategic direction, intelligence and independent expertise.",
+        split: "We guide the strategy. Your team executes.",
+        cta: "Discuss an advisory partnership",
+        items: [
+          "Business and digital diagnosis",
+          "Strategic direction",
+          "Performance analysis",
+          "Experimentation roadmap",
+          "AI consulting",
+          "Workflow recommendations",
+          "Team training",
+          "Ongoing strategic reviews",
+        ],
+      },
+      {
+        name: "Managed partnership",
+        forWho: "For companies that want one integrated external team accountable for strategy, execution and improvement.",
+        split: "We build, operate and evolve the system.",
+        cta: "Discuss a managed partnership",
+        items: [
+          "Strategic direction",
+          "Creative production",
+          "Website build and optimization",
+          "Social media and content",
+          "Paid acquisition",
+          "Search visibility",
+          "AI workflows and automation",
+          "Continuous experimentation",
+          "Performance intelligence",
+        ],
+      },
+    ],
+  },
+  intelligence: {
+    title: "AI informs.\nPeople decide.",
+    body: "AI can analyze thousands of customer reviews and show that delivery is a recurring concern. It cannot decide whether to change the carrier, the promise or the price. That decision requires context, judgment and accountability.",
+    points: [
+      {
+        label: "What AI does",
+        body: "Detects signals, compares performance, summarizes feedback, prepares alternatives and handles repetitive tasks.",
+      },
+      {
+        label: "What people do",
+        body: "Set the strategy, exercise judgment and take responsibility. Nothing reaches your customers without your approval.",
+      },
+      {
+        label: "How data is handled",
+        body: "We agree with you which data is used, by whom and for what purpose. Confidentiality is defined before work begins.",
+      },
+    ],
+    osLabel: "4Lab OS, in development",
+    osBody:
+      "We are developing an internal operating system in which each client will have a dedicated knowledge base: brand identity, business objectives, customer insight and the outcome of every experiment. Specialized AI agents will work in it alongside our team. It is not a commercial product, and it is still being built. Its purpose is to ensure that what a company learns is never lost.",
   },
   faq: {
     eyebrow: "FREQUENTLY ASKED",
     title: "FAQ",
     items: [
       {
-        q: "What exactly do you do?",
-        a: "We work out what your brand stands for, give it a look, build the site, and produce the photos, films and posts that make it exist day to day. Depending on where you start, we take all of it or just what is missing.",
+        q: "What does 4Lab do?",
+        a: "We help companies understand how their brand performs online, challenge what no longer serves the business and test better alternatives. Depending on the partnership, we advise your team or take responsibility for execution across strategy, digital experiences, content, acquisition, search and AI.",
       },
       {
-        q: "Who is it for?",
-        a: "Plenty of founders and young companies, because that is where everything lands at once. And established companies putting out an offer, going after a market or changing scale. It is not about size, it is about timing.",
+        q: "Which companies do you work with?",
+        a: "Our partnerships are designed for established companies with an active digital presence, often including e-commerce: companies with customers, traffic and growth ambitions, whose leadership is willing to question existing practices. Our initial market is Morocco, with an international ambition.",
       },
       {
-        q: "Do we have to redo everything to work with you?",
-        a: "No. Sometimes we rebuild the brand from scratch, sometimes we just do a site, an identity or a campaign. We start by looking at what holds, and only touch what is in the way.",
+        q: "How do we choose between advisory and managed?",
+        a: "If your team has the capacity to execute, the advisory model is usually the right one. If you need both direction and execution, the managed model is better suited. The first conversation helps determine which applies.",
       },
       {
-        q: "What does the first conversation look like?",
-        a: "A listening session of about thirty minutes. No brief needed, no fixed budget, no deck. You tell us the project, we ask questions. No quote is sent at this stage.",
+        q: "Will we need to rebuild what already exists?",
+        a: "Not necessarily. We first establish what performs well and preserve it. Every change must be supported by a clear hypothesis and a measurable objective.",
       },
       {
-        q: "What does it cost?",
-        a: "It depends on what is being launched and what already exists. We decide together what we are doing after the first conversation, and the price covers that, not a list of services.",
+        q: "What happens when an experiment fails?",
+        a: "Some will, and that is part of the method. Testing at a limited scale avoids a costly mistake at full scale. The result is documented and informs the next decision.",
       },
       {
-        q: "What does Arrioph bring?",
-        a: "Arrioph is our partner on consulting. When a project reaches past the brand into how the company runs or what it runs on, we lean on them instead of pretending.",
+        q: "Do we need in-house AI expertise?",
+        a: "No. You bring knowledge of your business. We explain in plain terms what AI can do, where its limits are and what it changes for your teams, and we train them where needed.",
+      },
+      {
+        q: "How is a partnership priced?",
+        a: "Pricing depends on the model, the scope and what is already in place. We present a proposal after the first conversation, once the business issue is clearly defined.",
+      },
+      {
+        q: "What is the role of Arrioph?",
+        a: "Arrioph is our consulting partner. When an issue concerns the organization of the company or its internal systems, we address it together.",
       },
     ],
   },
   cta: {
     eyebrow: "NEXT STEP",
     availability: "Next opening:",
-    title: "Tell us what you're building.",
-    body: "No brief required. A listening session of about thirty minutes, no commitment, to understand where you are and whether we can help.",
-    button: "Let's talk about your project",
+    title: "Which decision deserves a second look?",
+    body: "A campaign, a customer journey, an entire strategy. In a thirty-minute conversation, we review your situation and identify where to begin.",
+    button: "Schedule a conversation",
   },
   footer: {
     pagesLabel: "Pages",
     socialsLabel: "Socials",
     contactLabel: "Contact",
     rights: "All rights reserved.",
-    blurb:
-      "We build brands: the name, the look, the site, the photos and the films. For people starting out, and for those opening a new chapter.",
+    blurb: "The internet changes. So should your brand.",
     backToTop: "Back to top ↑",
     pages: [
       { label: "Home", href: "" },
       { label: "Work", href: "/work" },
-      { label: "Services", href: "/services" },
-      { label: "Studio", href: "/studio" },
+      { label: "Capabilities", href: "/services" },
+      { label: "Partnerships", href: "/services#partnerships" },
+      { label: "Approach", href: "/studio" },
       { label: "Contact", href: "/contact" },
     ],
   },
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { fr, en };
+export const dictionaries: Record<Locale, Dictionary> = { en };
 
 export function resolveLocale(value: string): Locale {
   return (locales as readonly string[]).includes(value) ? (value as Locale) : defaultLocale;

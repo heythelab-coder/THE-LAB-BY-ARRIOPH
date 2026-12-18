@@ -90,10 +90,11 @@ export default function WorkIndex({
         className="pointer-events-none absolute left-0 top-0 z-10 hidden md:block"
       >
         <div
-          className={`relative h-[320px] w-[250px] overflow-hidden transition-[opacity,transform] duration-700 ease-expo ${
+          className={`frame !bg-ink transition-[opacity,transform] duration-700 ease-expo ${
             active !== null ? "scale-100 opacity-100" : "scale-90 opacity-0"
           }`}
         >
+          <div className="frame-media h-[320px] !w-[250px]">
           {PROJECTS.map((project, index) => (
             <Image
               key={project.slug}
@@ -106,6 +107,7 @@ export default function WorkIndex({
               }`}
             />
           ))}
+          </div>
         </div>
       </div>
 

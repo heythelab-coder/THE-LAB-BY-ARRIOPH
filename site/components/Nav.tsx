@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LabMark from "./LabMark";
 import MobileMenu from "./MobileMenu";
-import ThemeToggle from "./ThemeToggle";
 import type { Dictionary, Locale } from "@/content/dictionary";
 
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
@@ -79,8 +78,6 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
     { label: dict.nav.contact, href: `/${lang}/contact` },
   ];
 
-  const other: Locale = lang === "fr" ? "en" : "fr";
-
   return (
     // `vt-nav` sort la nav du cliché racine pendant une transition de page :
     // identique d'une page à l'autre, elle doit rester fixe au lieu d'être
@@ -100,7 +97,7 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
             scrolled
               // Pilule resserree depuis que le mot-symbole a laisse place au
               // monogramme : a 460px il restait un vide de 110px au milieu.
-              ? "mt-[18px] h-[56px] max-w-[470px] rounded-full border border-paper/10 bg-elevated/85 px-6 shadow-[0_8px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl"
+              ? "mt-[18px] h-[56px] max-w-[430px] rounded-full border border-paper/10 bg-elevated/85 px-6 shadow-[0_8px_30px_rgba(10,30,70,0.14)] backdrop-blur-xl"
               : "mt-0 h-[88px] max-w-full rounded-[40px] border border-transparent bg-transparent px-5 md:px-8"
           }`}
         >
@@ -139,26 +136,6 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
                 </Link>
               ))}
             </div>
-
-            {/* La bascule de thème reste visible en pilule : c'est une
-                préférence qu'on veut pouvoir changer à tout moment, pas un
-                réglage qu'on range. */}
-            <ThemeToggle className="ml-6" />
-
-            {/* Le sélecteur de langue se replie quand la barre devient pilule. */}
-            <Link
-              href={`/${other}`}
-              aria-hidden={scrolled}
-              tabIndex={scrolled ? -1 : undefined}
-              style={{ transitionTimingFunction: EASE }}
-              className={`overflow-hidden whitespace-nowrap rounded-full border text-[12px] font-medium uppercase tracking-[0.08em] text-paper/70 transition-all duration-500 hover:text-paper ${
-                scrolled
-                  ? "ml-0 max-w-0 border-transparent px-0 py-0 opacity-0"
-                  : "ml-7 max-w-[80px] border-paper/15 px-3 py-1.5 opacity-100 hover:border-paper/40"
-              }`}
-            >
-              {other}
-            </Link>
           </div>
 
           {/* Progression de lecture : un filet qui se remplit au bas de la
@@ -186,7 +163,7 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
       </div>
 
       {open && (
-        <MobileMenu dict={dict} lang={lang} links={links} onClose={() => setOpen(false)} />
+        <MobileMenu dict={dict} links={links} onClose={() => setOpen(false)} />
       )}
     </header>
   );

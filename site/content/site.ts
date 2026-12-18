@@ -6,7 +6,7 @@
 export const SITE_URL = "https://4lab.arrioph.com";
 
 export type Phone = {
-  /** Pays, affiche dans la colonne etroite a gauche du numero. */
+  /** Code pays, lisible dans les deux langues. Affiche dans la colonne etroite a gauche du numero. */
   label: string;
   display: string;
   href: string;
@@ -24,7 +24,7 @@ export const CONTACT: {
   phones: Phone[];
 } = {
   email: "a.nejmi@arrioph.com",
-  city: "Casablanca, MA et Paris, FR",
+  city: "Casablanca, MA / Paris, FR",
   /**
    * Plusieurs numeros, un par ligne.
    *
@@ -39,9 +39,9 @@ export const CONTACT: {
     // Saisi 0669866831 en composition locale ; le zero initial ne vaut qu'au
     // Maroc, un appel depuis l'etranger ne passerait pas. La forme composable
     // le remplace donc par l'indicatif pays.
-    { label: "Maroc", display: "+212 6 69 86 68 31", href: "+212669866831", name: "Ayman Nejmi" },
+    { label: "MA", display: "+212 6 69 86 68 31", href: "+212669866831", name: "Ayman Nejmi" },
     {
-      label: "France",
+      label: "FR",
       display: "+33 6 66 11 12 91",
       href: "+33666111291",
       name: "Mehdi Sefraoui",
@@ -50,21 +50,20 @@ export const CONTACT: {
 };
 
 // Bloc « Clients & partenaires ».
-// `scale` ajuste chaque logo individuellement : les fichiers sources n'ont pas
-// la même marge interne ni le même rapport hauteur/largeur, donc une taille
-// unique donnerait un alignement optique bancal.
+// Fichiers blancs sur transparent, recadres au trace. `width` et `height` sont
+// leurs dimensions reelles : Clients en deduit une taille a surface egale.
 export const CLIENTS = [
-  { name: "Coca-Cola", logo: "/clients/coca-cola.png", scale: 1 },
-  { name: "Red Bull", logo: "/clients/red-bull.png", scale: 1.15 },
-  { name: "Sodexo", logo: "/clients/sodexo.png", scale: 0.95 },
-  { name: "Fnac Darty", logo: "/clients/fnac-darty.png", scale: 1 },
-  { name: "Colas", logo: "/clients/colas.png", scale: 0.9 },
-  { name: "Grant Thornton", logo: "/clients/grant-thornton.png", scale: 1.05 },
-  { name: "France Galop", logo: "/clients/france-galop.png", scale: 1 },
-  { name: "Ofi Invest", logo: "/clients/ofi-invest.png", scale: 1 },
-  { name: "OCB", logo: "/clients/ocb.png", scale: 0.85 },
-  { name: "Up", logo: "/clients/up.png", scale: 0.8 },
-  { name: "Subway", logo: "/clients/subway.png", scale: 1.1 },
+  { name: "Coca-Cola", logo: "/clients/coca-cola.png", width: 320, height: 105 },
+  { name: "Red Bull", logo: "/clients/red-bull.png", width: 319, height: 189 },
+  { name: "Sodexo", logo: "/clients/sodexo.png", width: 312, height: 97 },
+  { name: "Fnac Darty", logo: "/clients/fnac-darty.png", width: 493, height: 95 },
+  { name: "Colas", logo: "/clients/colas.png", width: 296, height: 95 },
+  { name: "Grant Thornton", logo: "/clients/grant-thornton.png", width: 500, height: 96 },
+  { name: "France Galop", logo: "/clients/france-galop.png", width: 469, height: 90 },
+  { name: "Ofi Invest", logo: "/clients/ofi-invest.png", width: 405, height: 92 },
+  { name: "OCB", logo: "/clients/ocb.png", width: 278, height: 90 },
+  { name: "Up", logo: "/clients/up.png", width: 97, height: 97 },
+  { name: "Subway", logo: "/clients/subway.png", width: 172, height: 37 },
 ];
 
 export const SOCIALS = [

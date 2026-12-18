@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import { SkyHeader } from "@/components/PageHeader";
 import ServiceList from "@/components/ServiceList";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
-import ActionLink from "@/components/ActionLink";
-import Process from "@/components/Process";
-import { SERVICES } from "@/content/services";
+import ClosingCta from "@/components/ClosingCta";
+import Partnerships from "@/components/Partnerships";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
 
@@ -37,22 +36,15 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
 
   return (
     <>
-      <PageHeader
-        eyebrow={copy.eyebrow}
-        title={copy.title}
-        intro={copy.intro}
-        count={String(SERVICES.length).padStart(2, "0")}
-      />
+      <SkyHeader title={copy.title} intro={copy.intro} />
 
       <section className="container-lab pb-16">
         <ServiceList locale={locale} deliverablesLabel={copy.deliverablesLabel} />
       </section>
 
-      {/* Ce bloc listait des refus. Il liste desormais des engagements : meme
-          fonction — dire a quoi s'attendre avant de s'engager — mais il ouvre
-          la conversation au lieu de la fermer.
-          Le marqueur suit : la croix disait « non », le filet ne dit rien et
-          laisse la phrase parler. */}
+      <Partnerships detailed dict={dict} locale={locale} />
+
+      {/* Des engagements valables pour les deux partenariats. */}
       <section className="section container-lab">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -80,26 +72,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         </div>
       </section>
 
-      {/* La methode a sa place ici, juste apres les expertises : le visiteur
-          vient de lire SUR QUOI on travaille, ce bloc dit COMMENT. Son titre
-          vient du dictionnaire — il ne s'appelle plus « Services », donc il ne
-          repete plus le nom de la page. */}
-      <Process dict={dict} />
-
-      {/* Cette section porte desormais l'ancre `contact` et le chapitre : elle
-          etait suivie d'un second appel a l'action, retire ici, qui les
-          portait. Sans ce report, tout lien vers `#contact` depuis cette page
-          ne menerait plus nulle part et le rail de chapitres perdrait sa
-          derniere etape. */}
-      <section id="contact" data-chapter={dict.chapters.contact} className="section container-lab">
-        <Reveal className="flex flex-col items-start gap-6 border-t border-line pt-10 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="t-h2 max-w-[24ch]">{copy.ctaTitle}</h2>
-            <p className="t-prose mt-3 max-w-[46ch] text-paper/60">{copy.ctaBody}</p>
-          </div>
-          <ActionLink href={`/${locale}/contact`} label={dict.cta.button} withArrow />
-        </Reveal>
-      </section>
+      <ClosingCta plain dict={dict} locale={locale} />
     </>
   );
 }

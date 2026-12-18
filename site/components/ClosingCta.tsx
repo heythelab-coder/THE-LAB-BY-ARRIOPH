@@ -2,67 +2,70 @@ import Reveal from "./Reveal";
 import RevealText from "./RevealText";
 import ActionLink from "./ActionLink";
 import NextAvailability from "./NextAvailability";
+import WorldView from "./WorldView";
 import { CONTACT } from "@/content/site";
 import type { Dictionary, Locale } from "@/content/dictionary";
 
-/**
- * Bloc de fin de page.
- *
- * Le precedent etait un rectangle a degrade violet, pose au milieu de la page.
- * Le probleme n'etait pas l'idee mais le pave : un bloc opaque coupe la nappe
- * d'ambiance et se lit comme une banniere collee.
- *
- * Ici, aucun fond. Le bloc emprunte le vocabulaire du reste du site — filet,
- * sur-titre, echelle display — et laisse l'ambiance le traverser. Sa presence
- * vient de l'echelle du titre et du vide autour, pas d'un aplat de couleur.
- *
- * Le detail qui compte : la prochaine disponibilite est REELLE, calculee depuis
- * les regles de reservation. Elle cree une urgence honnete, et donne au
- * visiteur une information qu'il cherchait de toute facon.
- */
 export default function ClosingCta({
   dict,
   locale,
+  plain = false,
 }: {
   dict: Dictionary;
   locale: Locale;
+  /** Sans tableau : les pages internes ont deja leur propre monde. */
+  plain?: boolean;
 }) {
-  return (
-    <section
-      id="contact"
-      data-chapter={dict.chapters.contact}
-      className="container-lab pb-24 pt-16 md:pb-32 md:pt-24"
+  const content = (
+    <div
+      className={`container-lab relative z-10 flex flex-col ${
+        plain ? "items-center text-center" : "pointer-events-none items-start"
+      }`}
     >
-      <Reveal className="flex flex-col gap-3 border-t border-line pt-4 md:flex-row md:items-baseline md:justify-between">
-        <p className="eyebrow">{dict.cta.eyebrow}</p>
-        <NextAvailability label={dict.cta.availability} locale={locale} />
-      </Reveal>
-
-      {/* Plus grand que les titres de section : c'est la derniere chose qu'on
-          lit, elle doit peser plus lourd que ce qui precede. */}
       <RevealText
         as="h2"
         text={dict.cta.title}
-        className="mt-10 font-serif font-normal leading-[0.95] tracking-tightest text-[clamp(2.75rem,7vw,5.5rem)]"
+        className={`t-h1 ${plain ? "max-w-[18ch]" : "max-w-[11ch]"}`}
         stagger={55}
       />
-
-      <Reveal delay={250}>
-        <p className="t-lead mt-8 max-w-[46ch] text-paper/60">{dict.cta.body}</p>
+      <Reveal delay={200}>
+        <p className={`t-lead mt-6 ${plain ? "max-w-[50ch] text-paper/65" : "max-w-[38ch]"}`}>{dict.cta.body}</p>
       </Reveal>
-
       <Reveal
-        delay={350}
-        className="mt-12 flex flex-col items-start gap-8 border-t border-line pt-8 md:flex-row md:items-center md:justify-between"
+        delay={300}
+        className={`pointer-events-auto mt-8 flex flex-col gap-5 ${plain ? "items-center" : "items-start"}`}
       >
         <ActionLink href={`/${locale}/contact`} label={dict.cta.button} withArrow />
-
-        {/* L'adresse en clair a cote du bouton : certains preferent copier une
-            adresse plutot que passer par un formulaire. */}
-        <a href={`mailto:${CONTACT.email}`} className="group t-body text-paper/60 hover:text-paper">
+        <a
+          href={`mailto:${CONTACT.email}`}
+          className={`group t-body hover:text-paper ${plain ? "text-paper/65" : ""}`}
+        >
           <span className="link-sweep">{CONTACT.email}</span>
         </a>
+        <NextAvailability label={dict.cta.availability} locale={locale} />
       </Reveal>
+    </div>
+  );
+
+  if (plain) {
+    return (
+      <section id="contact" data-chapter={dict.chapters.contact} className="relative overflow-hidden py-24 md:py-32">
+        {content}
+      </section>
+    );
+  }
+
+  return (
+    <section id="contact" data-chapter={dict.chapters.contact} className="p-2 md:p-3">
+      {/* Texte blanc sur bleu : `data-theme` inverse les couleurs du bloc. Le
+          papillon occupe la place laissee libre, a droite ou sous le texte. */}
+      <div
+        data-theme="dark"
+        className="relative flex overflow-hidden rounded-[24px] pb-[290px] pt-14 text-paper md:min-h-[clamp(520px,74svh,680px)] md:items-center md:py-16"
+      >
+        <WorldView name="butterfly" className="absolute inset-0" />
+        {content}
+      </div>
     </section>
   );
 }

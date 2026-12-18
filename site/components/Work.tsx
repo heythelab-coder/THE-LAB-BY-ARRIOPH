@@ -20,7 +20,7 @@ export default function Work({ dict, locale }: { dict: Dictionary; locale: Local
         className="mb-16"
       />
 
-      <ul className="grid grid-cols-1 gap-x-6 gap-y-20 md:grid-cols-12">
+      <ul className="grid grid-cols-1 gap-5 md:grid-cols-12">
         {PROJECTS.map((project, index) => (
           <ProjectCard
             key={project.slug}

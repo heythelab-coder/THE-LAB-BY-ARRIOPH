@@ -88,8 +88,8 @@ export default function ChapterRail() {
 
   return (
     <nav
-      aria-label="Chapitres"
-      className="pointer-events-none fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 lg:block"
+      aria-label="Chapters"
+      className="pointer-events-none fixed right-2 top-1/2 z-40 hidden -translate-y-1/2 lg:block"
     >
       <ul className="flex flex-col items-end gap-4">
         {chapters.map((chapter, index) => {
@@ -115,7 +115,7 @@ export default function ChapterRail() {
 
                 <span
                   className={`block h-px transition-all duration-500 ease-expo ${
-                    isActive ? "w-8 bg-paper" : "w-4 bg-paper/30 group-hover:w-6 group-hover:bg-paper/60"
+                    isActive ? "w-4 bg-paper" : "w-2 bg-paper/30 group-hover:w-4 group-hover:bg-paper/60"
                   }`}
                 />
               </button>

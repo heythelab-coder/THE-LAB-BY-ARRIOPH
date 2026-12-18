@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import LabMark from "./LabMark";
-import ThemeToggle from "./ThemeToggle";
 import { CONTACT } from "@/content/site";
-import type { Dictionary, Locale } from "@/content/dictionary";
+import type { Dictionary } from "@/content/dictionary";
 
 /**
  * Menu mobile.
@@ -24,17 +23,13 @@ import type { Dictionary, Locale } from "@/content/dictionary";
  */
 export default function MobileMenu({
   dict,
-  lang,
   links,
   onClose,
 }: {
   dict: Dictionary;
-  lang: Locale;
   links: { label: string; href: string }[];
   onClose: () => void;
 }) {
-  const other: Locale = lang === "fr" ? "en" : "fr";
-
   return (
     <div
       id="mobile-menu"
@@ -80,20 +75,9 @@ export default function MobileMenu({
         style={{ animationDelay: "420ms" }}
         className="container-lab shrink-0 space-y-4 border-t border-line py-8 [animation:fadeUp_600ms_cubic-bezier(0.16,1,0.3,1)_both]"
       >
-        <div className="flex items-center justify-between gap-4">
-          <a href={`mailto:${CONTACT.email}`} className="t-body text-paper/70">
-            {CONTACT.email}
-          </a>
-          <div className="flex items-center gap-4">
-            <ThemeToggle />
-            <Link
-              href={`/${other}`}
-              className="rounded-full border border-paper/15 px-3 py-1.5 text-[12px] font-medium uppercase tracking-[0.08em] text-paper/70"
-            >
-              {other === "en" ? "English" : "Français"}
-            </Link>
-          </div>
-        </div>
+        <a href={`mailto:${CONTACT.email}`} className="t-body block text-paper/70">
+          {CONTACT.email}
+        </a>
         <p className="eyebrow text-paper/35">{CONTACT.city}</p>
       </div>
     </div>

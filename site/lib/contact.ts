@@ -12,7 +12,6 @@ export type FieldName =
   | "email"
   | "company"
   | "projectType"
-  | "budget"
   | "message"
   | "date"
   | "slot"

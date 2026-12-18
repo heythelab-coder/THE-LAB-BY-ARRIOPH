@@ -147,17 +147,6 @@ export default function ContactForm({ copy, booking, locale }: ContactFormProps)
               ))}
             </select>
           </Field>
-
-          <Field label={copy.budget} name="budget" hint={copy.optional} className="md:col-span-2">
-            <select id="budget" name="budget" className="input-lab" defaultValue="">
-              <option value="">{copy.placeholderSelect}</option>
-              {copy.budgetOptions.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
-          </Field>
         </div>
 
         <Field label={copy.message} name="message" required requiredLabel={copy.required} error={errorFor("message")}>

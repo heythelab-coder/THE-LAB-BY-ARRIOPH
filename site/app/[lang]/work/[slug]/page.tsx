@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import LivingImage from "@/components/LivingImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
@@ -80,9 +80,9 @@ export default async function ProjectPage({
       </header>
 
       <section className="container-lab">
-        <Reveal>
-          <Parallax amount={8} className="aspect-[4/5] w-full bg-paper/5 md:aspect-[16/9]">
-            <Image
+        <Reveal className="frame">
+          <Parallax amount={8} className="frame-media aspect-[4/5] bg-paper/5 md:aspect-[16/9]">
+            <LivingImage
               src={project.image}
               alt={copy.title}
               fill
@@ -109,9 +109,9 @@ export default async function ProjectPage({
         <section className="container-lab pb-16">
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {project.gallery.map((src, index) => (
-              <Reveal as="li" key={src} delay={(index % 2) * 90}>
-                <Parallax amount={8} className="aspect-[4/3] w-full bg-paper/5">
-                  <Image
+              <Reveal as="li" key={src} delay={(index % 2) * 90} className="frame">
+                <Parallax amount={8} className="frame-media aspect-[4/3] bg-paper/5">
+                  <LivingImage
                     src={src}
                     alt=""
                     fill
@@ -144,14 +144,14 @@ export default async function ProjectPage({
               <p className="t-prose mt-3 max-w-[46ch] text-paper/60">{nextCopy.desc}</p>
             </div>
 
-            <div className="md:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-paper/5">
-                <Image
+            <div className="frame md:col-span-5">
+              <div className="frame-media aspect-[16/10] bg-paper/5">
+                <LivingImage
                   src={next.image}
                   alt={nextCopy.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-[1200ms] ease-expo group-hover:scale-[1.05]"
+                  className="object-cover"
                 />
               </div>
             </div>

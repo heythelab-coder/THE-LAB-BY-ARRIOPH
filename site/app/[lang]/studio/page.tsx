@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import { FlockHeader } from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import RevealText from "@/components/RevealText";
-import Clients from "@/components/Clients";
+import Founders from "@/components/Founders";
+import Intelligence from "@/components/Intelligence";
+import StepList from "@/components/StepList";
 import Faq from "@/components/Faq";
 import ClosingCta from "@/components/ClosingCta";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
@@ -29,12 +31,8 @@ export async function generateMetadata({
 }
 
 /**
- * Page Studio.
- *
- * Elle reprenait `Approach` et `Process`, deux blocs deja presents sur
- * l'accueil : le visiteur qui cliquait sur « Studio » relisait ce qu'il venait
- * de lire. Elle porte desormais ce qu'aucune autre page ne dit — la maniere de
- * travailler ensemble, et la relation avec Arrioph.
+ * Page Approche (l'adresse reste `/studio`) : ce qu'on croit, la methode avec
+ * un exemple suivi, notre rapport a l'IA, puis les questions.
  */
 export default async function StudioPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -44,7 +42,7 @@ export default async function StudioPage({ params }: { params: Promise<{ lang: s
 
   return (
     <>
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title} intro={copy.intro} />
+      <FlockHeader title={copy.title} intro={copy.intro} />
 
       <section className="section container-lab">
         <div className="grid gap-8 md:grid-cols-12">
@@ -58,6 +56,17 @@ export default async function StudioPage({ params }: { params: Promise<{ lang: s
               className="t-display mt-6"
               stagger={40}
             />
+
+            <Reveal delay={150} className="mt-10">
+              <p className="t-meta text-paper/55">{copy.challengeLabel}</p>
+              <ul className="mt-4 flex max-w-[480px] flex-wrap gap-2">
+                {copy.challenges.map((item) => (
+                  <li key={item} className="t-meta rounded-full border border-line px-3.5 py-1.5 text-paper/80">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
 
             {/* Le partenariat est annonce ici plutot qu'en tete de page : c'est
                 une precision sur la maniere de travailler, pas l'identite du
@@ -83,9 +92,11 @@ export default async function StudioPage({ params }: { params: Promise<{ lang: s
         </div>
       </section>
 
-      <Clients dict={dict} lang={locale} />
+      <Founders copy={copy.founders} />
+      <StepList dict={dict} />
+      <Intelligence dict={dict} />
       <Faq dict={dict} />
-      <ClosingCta dict={dict} locale={locale} />
+      <ClosingCta plain dict={dict} locale={locale} />
     </>
   );
 }

@@ -43,7 +43,7 @@ export default function Calendar({ value, onChange, copy, locale }: CalendarProp
 
   const monthLabel = useMemo(
     () =>
-      new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+      new Intl.DateTimeFormat("en-GB", {
         month: "long",
         year: "numeric",
       }).format(new Date(view.year, view.month, 1)),

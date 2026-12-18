@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "../globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -7,15 +7,13 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import Entrance from "@/components/Entrance";
 import ChapterRail from "@/components/ChapterRail";
-import Ambient from "@/components/Ambient";
-import { ThemeScript } from "@/components/ThemeToggle";
 import PageTransitions from "@/components/PageTransitions";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { SITE_URL, CONTACT } from "@/content/site";
 
-const inter = Inter({
+const sans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -46,7 +44,7 @@ export async function generateMetadata({
       type: "website",
       url: `/${locale}`,
       siteName: "4Lab",
-      locale: locale === "fr" ? "fr_FR" : "en_US",
+      locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",
@@ -55,7 +53,6 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `/${locale}`,
-      languages: { fr: "/fr", en: "/en" },
     },
   };
 }
@@ -72,15 +69,8 @@ export default async function RootLayout({
   const dict = getDictionary(locale);
 
   return (
-    // suppressHydrationWarning : le script de theme pose `data-theme` sur <html>
-    // AVANT l'hydratation, par conception — c'est precisement ce qui evite le
-    // flash de theme. React voit donc un attribut absent du HTML serveur et le
-    // signale. L'ecart est voulu et limite a cet element.
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+    <html lang={locale} data-theme="light" className={sans.variable} suppressHydrationWarning>
       <head>
-        {/* Pose le theme avant la premiere peinture : sans ce script, un
-            visiteur en clair recoit une page noire pendant l'hydratation. */}
-        <ThemeScript />
         {/* Sans JS, les blocs animés à l'apparition resteraient invisibles. */}
         <noscript>
           <style>{`[data-reveal]{opacity:1 !important;transform:none !important}[data-reveal-text] span{transform:none !important}`}</style>
@@ -101,7 +91,6 @@ export default async function RootLayout({
         <SmoothScroll />
         <PageTransitions />
         <Cursor />
-        <Ambient />
         <ChapterRail />
         <Entrance
           name="4Lab"

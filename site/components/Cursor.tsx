@@ -26,6 +26,9 @@ type CursorState = "default" | "link" | "view" | "hidden";
  * recherche. Avec un jeton de theme, l'anneau devenait presque noir en theme
  * clair, donc |250 - 12| = 238 : blanc sur blanc, invisible.
  *
+ * Exception : sur un projet, la pastille « View » quitte ce mode. Inverser une
+ * photo sous un mot rendait le mot illisible ; blanc plein, texte noir.
+ *
  * Jamais rendu sur ecran tactile : il n'y a pas de pointeur a doubler, et le
  * curseur natif reste seul maitre a la souris si l'utilisateur a demande moins
  * d'animations.
@@ -110,13 +113,15 @@ export default function Cursor() {
     state === "view" ? "h-[88px] w-[88px]" : state === "link" ? "h-[56px] w-[56px]" : "h-[34px] w-[34px]";
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] mix-blend-difference">
+    <div aria-hidden className={`pointer-events-none fixed inset-0 z-[100] ${
+        state === "view" ? "" : "mix-blend-difference"
+      }`}>
       <div
         ref={ringRef}
         className={`absolute left-0 top-0 flex items-center justify-center rounded-full border border-white/75
                     transition-[width,height,background-color,opacity] duration-300 ease-expo ${ringSize} ${
                       state === "hidden" ? "opacity-0" : "opacity-100"
-                    } ${state === "view" ? "border-transparent bg-white" : ""}`}
+                    } ${state === "view" ? "border-transparent bg-white shadow-[0_6px_24px_rgb(0_0_0/0.16)]" : ""}`}
       >
         {state === "view" && label && (
           <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-black">

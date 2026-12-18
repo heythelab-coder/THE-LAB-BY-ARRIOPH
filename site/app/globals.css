@@ -1,5 +1,3 @@
-@import url("https://api.fontshare.com/v2/css?f[]=sentient@400,401,500&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,7 +15,7 @@
   :root,
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg: 0 0 0;
+    --bg: 6 12 30;
     --fg: 255 255 255;
     --accent: 169 166 245;
     /* Surface « surelevee » : la pilule de nav. En sombre elle est plus claire
@@ -32,12 +30,9 @@
 
   [data-theme="light"] {
     color-scheme: light;
-    /* Ni blanc pur ni noir pur : le contraste maximal fatigue en lecture
-       longue, et le noir pur sur blanc pur fait vibrer les empattements
-       de la Sentient. */
-    --bg: 250 250 249;
-    --fg: 12 12 14;
-    --accent: 79 70 210;
+    --bg: 255 255 255;
+    --fg: 14 18 28;
+    --accent: 10 95 208;
     --elev: 255 255 255;
     /* Même dégradé, assombri. Les couleurs d'origine sont deux tons très
        clairs : sur le fond de ce thème, le bas du dégradé passerait de
@@ -108,9 +103,9 @@
      comme la référence. En revanche les paragraphes réels utilisent `.t-prose` :
      du texte courant à 1.2 est illisible, surtout en français. */
   .t-h1 {
-    @apply font-serif font-normal;
-    font-size: clamp(2.5rem, 5.2vw, 4rem);
-    line-height: 1.02;
+    @apply font-serif font-medium;
+    font-size: clamp(2.6rem, 6vw, 5.25rem);
+    line-height: 0.98;
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
@@ -120,9 +115,9 @@
      display pour creer une vraie amplitude (12px -> 64px, rapport 5.3). C'est
      ce contraste qui fait lire une page comme composee plutot que remplie. */
   .t-display {
-    @apply font-serif font-normal;
-    font-size: clamp(2.25rem, 5vw, 4rem);
-    line-height: 1.02;
+    @apply font-serif font-medium;
+    font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+    line-height: 1.04;
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
@@ -240,6 +235,29 @@
   }
 
   /* Soulignement qui se deploie depuis la gauche au survol du parent .group. */
+  /* Cadre des projets : un passe-partout, meme filet et meme fond que les cartes
+     de partenariat. Le rayon interieur vaut le rayon exterieur moins la marge,
+     pour que les deux courbes restent paralleles. */
+  .frame {
+    @apply rounded-[20px] border border-line bg-surface p-2;
+    transition: border-color 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .group:hover .frame,
+  .group:focus-visible .frame {
+    border-color: rgb(var(--fg) / 0.32);
+  }
+
+  .frame-media {
+    @apply relative w-full overflow-hidden rounded-[12px];
+  }
+
+  /* Filet interieur : une photo a fond blanc garde un bord net dans le cadre. */
+  .frame-media::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] border border-line;
+  }
+
   .link-sweep {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
@@ -274,61 +292,87 @@
 }
 
 @layer utilities {
-  /* ---------- Nappe d'ambiance ----------
-     Trois masses colorees qui derivent lentement, chacune a sa propre vitesse.
-     Des vitesses differentes evitent que l'ensemble ne semble bouger d'un bloc :
-     c'est le decalage entre les trois qui fabrique la profondeur.
-
-     La teinte de base vient du scroll (voir components/Ambient), les deux
-     autres masses s'en decalent d'un ecart fixe pour rester dans la meme
-     famille chromatique sans etre identiques. */
-  .ambient-blob {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(90px);
-    will-change: transform;
+  /* ---------- Paysage vivant ----------
+     Le fond sert tant que le shader n'a pas demarre, ou s'il ne demarre pas. */
+  .landscape {
+    background: linear-gradient(#bfe0ff, #7fc06a 45%, #2f7fd8 75%, #a9d65a);
   }
 
-  .ambient-a {
-    inset: -20% 30% 40% -20%;
-    background: radial-gradient(circle, hsl(var(--ambient-hue) 85% 55%) 0%, transparent 68%);
-    animation: ambient-drift-a 34s ease-in-out infinite;
+  /* Meme role pour les mondes des pages internes. */
+  .world-sea { background: linear-gradient(#fb9a80, #ffdea8 46%, #f5b0a8); }
+  .world-sky { background: linear-gradient(#66a8ff, #b8dbff); }
+  .world-flock { background: #ffc729; }
+  .world-pond { background: #14857f; }
+  .world-butterfly { background: linear-gradient(170deg, #2a6fd6, #4a96f5 55%, #f9e2ac 92%); }
+
+  /* Contact : le monogramme passe sur l'eau sombre tant que la nav est nue. */
+  html:has(.world-pond) nav.bg-transparent svg {
+    --mark-from: 255 255 255;
+    --mark-to: 255 255 255;
   }
 
-  .ambient-b {
-    inset: 10% -25% -25% 35%;
-    background: radial-gradient(circle, hsl(calc(var(--ambient-hue) + 26) 80% 58%) 0%, transparent 68%);
-    animation: ambient-drift-b 46s ease-in-out infinite;
+  .world-fade {
+    -webkit-mask-image: linear-gradient(#000 66%, transparent 98%);
+    mask-image: linear-gradient(#000 66%, transparent 98%);
   }
 
-  .ambient-c {
-    inset: 35% 15% -30% 10%;
-    background: radial-gradient(circle, hsl(calc(var(--ambient-hue) - 22) 75% 50%) 0%, transparent 70%);
-    animation: ambient-drift-c 58s ease-in-out infinite;
+  .landscape-fade {
+    -webkit-mask-image: linear-gradient(#000 48%, transparent 96%);
+    mask-image: linear-gradient(#000 48%, transparent 96%);
   }
 
-  @keyframes ambient-drift-a {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(12%, 8%, 0) scale(1.18); }
+  /* Fondateurs : les sapins et la mer bougent. */
+  .sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .bob { animation: bob 4s ease-in-out infinite alternate; }
+  .drift { animation: drift 7s ease-in-out infinite alternate; }
+  .turn {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: turn 60s linear infinite;
+  }
+  @keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  @keyframes bob { from { transform: translateY(-4px) rotate(-3deg); } to { transform: translateY(5px) rotate(3deg); } }
+  @keyframes drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+  @keyframes turn { to { transform: rotate(1turn); } }
+
+  .sign-pulse {
+    transform-origin: 32px 32px;
+    animation: sign-pulse 3.3s linear infinite;
+  }
+  .sign-route {
+    stroke-dasharray: 1;
+    animation: sign-route 6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+  }
+  .sign-stem {
+    stroke-dasharray: 1;
+    animation: sign-stem 5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .sign-bloom {
+    transform-origin: 32px 24px;
+    animation: sign-bloom 5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
-  @keyframes ambient-drift-b {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
-    50% { transform: translate3d(-14%, -10%, 0) scale(0.92); }
+  @keyframes sign-pulse {
+    from { transform: scale(0.2); opacity: 1; }
+    to { transform: scale(1); opacity: 0; }
   }
-
-  @keyframes ambient-drift-c {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); }
-    50% { transform: translate3d(8%, -12%, 0) scale(1.15); }
+  @keyframes sign-route {
+    0% { stroke-dashoffset: 1; opacity: 1; }
+    22%, 30% { stroke-dashoffset: 0; opacity: 1; }
+    40%, 100% { stroke-dashoffset: 0; opacity: 0; }
   }
-
-  /* Le flou de 90px sur trois masses coute cher sur mobile : on les fige
-     sans les supprimer, la couleur reste, le mouvement part. */
-  @media (max-width: 767px) {
-    .ambient-blob {
-      animation: none !important;
-      filter: blur(60px);
-    }
+  @keyframes sign-stem {
+    0% { stroke-dashoffset: 1; }
+    35%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes sign-bloom {
+    0%, 18% { transform: scale(0) rotate(-90deg); }
+    50%, 90% { transform: scale(1) rotate(0); }
+    100% { transform: scale(0) rotate(0); }
   }
 
   .mesh {

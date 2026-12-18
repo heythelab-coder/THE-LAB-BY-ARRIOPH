@@ -1,4 +1,4 @@
-import Image from "next/image";
+import LivingImage from "./LivingImage";
 import Link from "next/link";
 import Reveal from "./Reveal";
 import Parallax from "./Parallax";
@@ -53,47 +53,35 @@ export default function ProjectCard({
   const copy = projectCopy(project, locale);
 
   return (
-    <Reveal as="li" delay={(index % 2) * 90} className={shape.span}>
+    <Reveal as="li" delay={(index % 2) * 90} className={`h-full ${shape.span}`}>
       <Link
         href={`/${locale}/work/${project.slug}`}
-        className="group block"
+        className="group block h-full"
         data-cursor="view"
         data-cursor-label={viewLabel}
       >
+        <div className="frame flex h-full flex-col">
         {/* Le devoilement par masque tient le cadre immobile pendant que le
             visuel se revele : une carte qui glisse en fondu se lit comme un
             rectangle qui bouge, pas comme une image qui arrive. */}
         <MediaReveal
           delay={(index % 2) * 90}
-          className={`aspect-[4/5] w-full md:aspect-auto ${shape.height}`}
+          className={`frame-media aspect-[4/5] shrink-0 md:aspect-auto ${shape.height}`}
         >
         <Parallax amount={8} className="h-full w-full bg-paper/5">
-          <Image
+          <LivingImage
             src={project.image}
             alt={copy.title}
             fill
             priority={index === 0}
             sizes={`(max-width: 768px) 100vw, ${shape.sizes}`}
-            // Noir et blanc par defaut, couleur au survol.
-            //
-            // Les visuels viennent de contextes tres differents — studio gris,
-            // ciel bleu sature, degrade bleu nuit. Cote a cote, les
-            // temperatures de couleur se cognent et la grille ne lit plus comme
-            // une serie. Le passage en niveaux de gris les ramene sur un plan
-            // commun ; le leger gain de contraste compense l'aplatissement que
-            // produit toujours une desaturation.
-            //
-            // La couleur revient au survol : la grille reste cohérente au
-            // premier regard, et le vrai rendu du projet est a un geste.
-            className="object-cover grayscale contrast-[1.08] transition-[transform,filter] duration-[900ms] ease-expo group-hover:scale-[1.05] group-hover:grayscale-0 group-hover:contrast-100"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/15" />
         </Parallax>
         </MediaReveal>
 
-        {/* Legende sur un filet : la ligne fixe le bas de l'image et donne aux
-            cartes d'une meme rangee une base commune. */}
-        <div className="mt-5 border-t border-line pt-4">
+        {/* Legende dans le cadre, comme un cartel sous un tirage. */}
+        <div className="px-3 pb-5 pt-5 md:px-4 md:pb-6">
           <div className="flex items-baseline justify-between gap-6 text-paper/55">
             <div className="flex items-center gap-3">
               {/* L'annee n'est pas connue pour tous les projets : le separateur
@@ -116,6 +104,7 @@ export default function ProjectCard({
             <span className="link-sweep">{copy.title}</span>
           </h3>
           <p className="t-prose mt-2 max-w-[52ch] text-paper/60">{copy.desc}</p>
+        </div>
         </div>
       </Link>
     </Reveal>

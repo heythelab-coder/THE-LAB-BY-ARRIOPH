@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RevealText from "@/components/RevealText";
 import ContactForm from "@/components/ContactForm";
+import WorldView from "@/components/WorldView";
 import Reveal from "@/components/Reveal";
 import { locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
@@ -33,31 +34,39 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 
   return (
     <>
-      {/* En-tete en deux colonnes.
-          Le PageHeader standard occupe toute la largeur et laissait la moitie
-          droite vide, pendant que les coordonnees etaient reléguées tout en bas
-          de page. Elles remontent ici : c'est la premiere chose qu'on cherche
-          sur une page contact, et ca remplit le vide au lieu de le subir. */}
-      <header className="container-lab pb-14 pt-[136px] md:pb-20 md:pt-[176px]">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-7">
-            <Reveal className="border-t border-line pt-4">
-              <p className="eyebrow">{pages.contact.eyebrow}</p>
-            </Reveal>
-
+      {/* Page en deux moities : le bassin occupe la gauche et reste en vue
+          pendant qu'on remplit le formulaire a droite. */}
+      <div className="grid gap-x-12 md:grid-cols-2">
+        <div className="p-2 md:p-3 md:pr-0">
+          <div className="relative flex h-[62svh] min-h-[420px] items-end overflow-hidden rounded-[24px] md:sticky md:top-3 md:h-[calc(100svh-24px)]">
+            <WorldView name="pond" className="absolute inset-0" />
             <RevealText
               as="h1"
               text={pages.contact.title}
-              className="t-display mt-6"
+              className="t-h1 pointer-events-none relative max-w-[9ch] p-6 text-white [text-shadow:0_2px_24px_rgba(0,50,60,.45)] md:p-10"
               stagger={45}
             />
-
-            <Reveal delay={200}>
-              <p className="t-lead mt-8 max-w-[52ch] text-paper/70">{pages.contact.intro}</p>
-            </Reveal>
           </div>
+        </div>
 
-          <Reveal delay={150} className="md:col-span-4 md:col-start-9">
+        <div className="px-5 pb-24 pt-10 md:pr-8 md:pt-[136px]">
+          <Reveal>
+            <p className="t-lead max-w-[52ch] text-paper/75">{pages.contact.intro}</p>
+          </Reveal>
+
+          <Reveal delay={100} className="mt-10 border-t border-line pt-4">
+            <p className="eyebrow text-paper/40">{pages.contact.nextLabel}</p>
+            <ol className="mt-4 space-y-3">
+              {pages.contact.next.map((step, i) => (
+                <li key={step} className="flex gap-4">
+                  <span className="t-body nums text-paper/40">{i + 1}</span>
+                  <span className="t-prose max-w-[52ch] text-paper/75">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
+          <Reveal delay={150} className="mt-10">
             <div className="space-y-7 border-t border-line pt-4">
               <ContactLine label={pages.contact.directLabel}>
                 <a href={`mailto:${CONTACT.email}`} className="group t-body hover:text-paper">
@@ -106,16 +115,12 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               </div>
             </div>
           </Reveal>
-        </div>
-      </header>
 
-      {/* Le formulaire prend desormais toute la largeur utile : la colonne de
-          coordonnees ayant remonte, plus rien ne le comprime. */}
-      <section className="container-lab pb-24">
-        <div className="md:max-w-[860px]">
-          <ContactForm copy={pages.form} booking={pages.booking} locale={locale} />
+          <div className="mt-14">
+            <ContactForm copy={pages.form} booking={pages.booking} locale={locale} />
+          </div>
         </div>
-      </section>
+      </div>
     </>
   );
 }

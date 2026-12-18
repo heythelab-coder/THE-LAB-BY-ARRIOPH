@@ -53,7 +53,8 @@ export default function RevealText({
               <span
                 key={`${lineIndex}-${i}`}
                 aria-hidden
-                className="inline-flex overflow-hidden align-bottom"
+                // Marge interne compensee : sans elle, le masque coupe les jambages.
+                className="-mb-[0.18em] inline-flex overflow-hidden pb-[0.18em] align-bottom"
               >
                 <span
                   style={{ transitionDelay: `${delay + wordIndex * stagger}ms` }}

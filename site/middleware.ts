@@ -1,15 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { locales, defaultLocale } from "./content/dictionary";
 
-function detectLocale(request: NextRequest): string {
-  const header = request.headers.get("accept-language") ?? "";
-  const preferred = header
-    .split(",")
-    .map((part) => part.split(";")[0].trim().slice(0, 2).toLowerCase());
-
-  return preferred.find((code) => (locales as readonly string[]).includes(code)) ?? defaultLocale;
-}
-
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -18,10 +9,12 @@ export function middleware(request: NextRequest) {
   );
   if (hasLocale) return NextResponse.next();
 
-  const locale = detectLocale(request);
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  // La version francaise n'existe plus : ses anciens liens menent a la meme page en anglais.
+  const french = pathname === "/fr" || pathname.startsWith("/fr/");
+  const path = french ? pathname.slice(3) : pathname === "/" ? "" : pathname;
+  url.pathname = `/${defaultLocale}${path}`;
+  return NextResponse.redirect(url, french ? 308 : 307);
 }
 
 export const config = {

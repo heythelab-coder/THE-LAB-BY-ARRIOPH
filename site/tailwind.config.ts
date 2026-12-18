@@ -24,8 +24,9 @@ const config: Config = {
         surface: "rgb(var(--fg) / 0.04)",
       },
       fontFamily: {
-        serif: ["Sentient", "Instrument Serif", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        // Une seule famille : les titres se distinguent par la taille et la graisse.
+        serif: ["var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         container: "1440px",
