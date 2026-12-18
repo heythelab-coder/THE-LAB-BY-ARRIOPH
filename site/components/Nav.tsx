@@ -75,6 +75,7 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
     { label: dict.nav.work, href: `/${lang}/work` },
     { label: dict.nav.services, href: `/${lang}/services` },
     { label: dict.nav.studio, href: `/${lang}/studio` },
+    { label: dict.nav.insights, href: `/${lang}/insights` },
     { label: dict.nav.contact, href: `/${lang}/contact` },
   ];
 
@@ -97,7 +98,7 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
             scrolled
               // Pilule resserree depuis que le mot-symbole a laisse place au
               // monogramme : a 460px il restait un vide de 110px au milieu.
-              ? "mt-[18px] h-[56px] max-w-[430px] rounded-full border border-paper/10 bg-elevated/85 px-6 shadow-[0_8px_30px_rgba(10,30,70,0.14)] backdrop-blur-xl"
+              ? "mt-[18px] h-[56px] max-w-[510px] rounded-full border border-paper/10 bg-elevated/85 px-6 shadow-[0_8px_30px_rgba(10,30,70,0.14)] backdrop-blur-xl"
               : "mt-0 h-[88px] max-w-full rounded-[40px] border border-transparent bg-transparent px-5 md:px-8"
           }`}
         >

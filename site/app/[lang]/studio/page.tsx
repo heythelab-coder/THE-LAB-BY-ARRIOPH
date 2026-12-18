@@ -9,6 +9,7 @@ import Faq from "@/components/Faq";
 import ClosingCta from "@/components/ClosingCta";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -23,11 +24,11 @@ export async function generateMetadata({
   const locale = resolveLocale(lang);
   const copy = getPages(locale).studio;
 
-  return {
-    title: copy.title.replace("\n", " "),
-    description: copy.intro,
-    alternates: { canonical: `/${locale}/studio` },
-  };
+  return pageMeta({
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    path: `/${locale}/studio`,
+  });
 }
 
 /**

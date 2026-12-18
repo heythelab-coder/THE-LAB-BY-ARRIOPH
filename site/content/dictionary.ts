@@ -6,14 +6,15 @@ export type Dictionary = typeof en;
 
 export const en = {
   meta: {
-    title: "4Lab, the living internet agency",
+    title: "4Lab · Digital Agency in Casablanca, Morocco",
     description:
-      "4Lab turns every digital interaction into an opportunity to learn, adapt and convert. We uncover what customers need, then test better ways to turn that insight into growth.",
+      "4Lab is a digital agency in Casablanca and Paris. We learn what your customers need, then test better ways to grow: brand, web, media, search and AI.",
   },
   nav: {
     work: "Work",
     services: "Capabilities",
     studio: "Approach",
+    insights: "Insights",
     contact: "Contact",
     menu: "Menu",
     close: "Close",
@@ -254,7 +255,7 @@ export const en = {
     socialsLabel: "Socials",
     contactLabel: "Contact",
     rights: "All rights reserved.",
-    blurb: "The internet changes. So should your brand.",
+    blurb: "The internet changes. So should your brand. 4Lab is a digital agency based in Casablanca and Paris.",
     backToTop: "Back to top ↑",
     pages: [
       { label: "Home", href: "" },
@@ -262,6 +263,7 @@ export const en = {
       { label: "Capabilities", href: "/services" },
       { label: "Partnerships", href: "/services#partnerships" },
       { label: "Approach", href: "/studio" },
+      { label: "Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
   },

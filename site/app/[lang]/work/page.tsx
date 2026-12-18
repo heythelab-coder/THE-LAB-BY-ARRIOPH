@@ -5,6 +5,7 @@ import ClosingCta from "@/components/ClosingCta";
 import { PROJECTS } from "@/content/projects";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
+import { pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -18,11 +19,11 @@ export async function generateMetadata({
   const { lang } = await params;
   const copy = getPages(resolveLocale(lang)).work;
 
-  return {
-    title: copy.title,
-    description: copy.intro,
-    alternates: { canonical: `/${resolveLocale(lang)}/work` },
-  };
+  return pageMeta({
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    path: `/${resolveLocale(lang)}/work`,
+  });
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ lang: string }> }) {

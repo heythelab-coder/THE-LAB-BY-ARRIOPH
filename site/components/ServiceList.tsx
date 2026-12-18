@@ -1,5 +1,6 @@
+import Link from "next/link";
 import Reveal from "./Reveal";
-import { SERVICES, serviceCopy } from "@/content/services";
+import { SERVICES, serviceCopy, servicePath } from "@/content/services";
 import type { Locale } from "@/content/dictionary";
 
 /**
@@ -29,7 +30,11 @@ export default function ServiceList({
                   {service.n}
                 </span>
                 <div>
-                  <h2 className="t-h3 max-w-[16ch] md:text-[clamp(1.5rem,2.2vw,1.875rem)]">{copy.title}</h2>
+                  <h2 className="t-h3 max-w-[16ch] md:text-[clamp(1.5rem,2.2vw,1.875rem)]">
+                    <Link href={servicePath(locale, service.id)}>
+                      <span className="link-sweep">{copy.title}</span> <span aria-hidden>→</span>
+                    </Link>
+                  </h2>
                   <p className="t-body mt-3 max-w-[30ch] text-paper/60">{copy.need}</p>
                 </div>
               </div>

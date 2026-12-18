@@ -79,10 +79,10 @@ export default function Footer({ dict, lang }: { dict: Dictionary; lang: Locale 
                 >
                   <span className="link-sweep">{phone.display}</span>
                 </a>
-                {phone.name && <p className="t-meta text-paper/45">{phone.name}</p>}
+                {phone.name && <p className="t-meta text-paper/60">{phone.name}</p>}
               </li>
             ))}
-            <li className="t-body text-paper/45">{CONTACT.city}</li>
+            <li className="t-body text-paper/60">{CONTACT.city}</li>
           </ul>
         </div>
       </div>
@@ -108,10 +108,10 @@ export default function Footer({ dict, lang }: { dict: Dictionary; lang: Locale 
       </Reveal>
 
       <div className="container-lab flex flex-col gap-3 border-t border-line py-6 md:flex-row md:items-center md:justify-between">
-        <p className="t-meta nums text-paper/55">
+        <p className="t-meta nums text-paper/60">
           © {new Date().getFullYear()} 4Lab. {dict.footer.rights}
         </p>
-        <a href="#main" className="group t-meta text-paper/55 hover:text-paper">
+        <a href="#main" className="group t-meta text-paper/60 hover:text-paper">
           <span className="link-sweep">{dict.footer.backToTop}</span>
         </a>
       </div>

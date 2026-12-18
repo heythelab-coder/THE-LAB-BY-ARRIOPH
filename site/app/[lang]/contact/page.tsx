@@ -5,6 +5,7 @@ import WorldView from "@/components/WorldView";
 import Reveal from "@/components/Reveal";
 import { locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
+import { pageMeta } from "@/lib/seo";
 import { CONTACT, SOCIALS } from "@/content/site";
 
 export function generateStaticParams() {
@@ -20,11 +21,11 @@ export async function generateMetadata({
   const locale = resolveLocale(lang);
   const copy = getPages(locale).contact;
 
-  return {
-    title: copy.title,
-    description: copy.intro,
-    alternates: { canonical: `/${locale}/contact` },
-  };
+  return pageMeta({
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    path: `/${locale}/contact`,
+  });
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {

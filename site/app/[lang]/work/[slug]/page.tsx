@@ -10,6 +10,8 @@ import { PROJECTS, getProject, nextProject, projectCopy } from "@/content/projec
 import { locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
 import { CONTACT } from "@/content/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
 /** Une page statique par projet et par langue. */
 export function generateStaticParams() {
@@ -28,16 +30,12 @@ export async function generateMetadata({
 
   const copy = projectCopy(project, locale);
 
-  return {
-    title: copy.title,
-    description: copy.desc,
-    alternates: { canonical: `/${locale}/work/${slug}` },
-    openGraph: {
-      title: `${copy.title} · 4Lab`,
-      description: copy.desc,
-      images: [{ url: project.image }],
-    },
-  };
+  return pageMeta({
+    title: `${copy.title}: ${copy.category}`,
+    description: `${copy.desc} Deliverables: ${copy.deliverables.join(", ").toLowerCase()}.`,
+    path: `/${locale}/work/${slug}`,
+    image: project.image,
+  });
 }
 
 export default async function ProjectPage({
@@ -59,6 +57,12 @@ export default async function ProjectPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Work", path: `/${locale}/work` },
+          { name: copy.title, path: `/${locale}/work/${slug}` },
+        ])}
+      />
       <header className="container-lab pb-12 pt-[136px] md:pt-[176px]">
         <Reveal>
           <Link

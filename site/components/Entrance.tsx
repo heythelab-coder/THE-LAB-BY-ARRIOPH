@@ -121,7 +121,7 @@ export default function Entrance({
         <div className="flex items-start justify-between">
           <LabMark className="h-7 w-7 text-paper [animation:fadeUp_700ms_cubic-bezier(0.16,1,0.3,1)_both]" />
           <p
-            className="eyebrow text-paper/40 [animation:fadeUp_700ms_cubic-bezier(0.16,1,0.3,1)_150ms_both]"
+            className="eyebrow text-paper/60 [animation:fadeUp_700ms_cubic-bezier(0.16,1,0.3,1)_150ms_both]"
           >
             {city}
           </p>
@@ -132,7 +132,7 @@ export default function Entrance({
             <p className="font-serif text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] tracking-tightest [animation:fadeUp_900ms_cubic-bezier(0.16,1,0.3,1)_250ms_both]">
               {name}
             </p>
-            <p className="eyebrow mt-4 text-paper/45 [animation:fadeUp_900ms_cubic-bezier(0.16,1,0.3,1)_450ms_both]">
+            <p className="eyebrow mt-4 text-paper/60 [animation:fadeUp_900ms_cubic-bezier(0.16,1,0.3,1)_450ms_both]">
               {tagline}
             </p>
           </div>

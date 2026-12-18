@@ -10,6 +10,8 @@ import ChapterRail from "@/components/ChapterRail";
 import PageTransitions from "@/components/PageTransitions";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { SITE_URL, CONTACT } from "@/content/site";
+import JsonLd from "@/components/JsonLd";
+import { organizationLd, pageMeta } from "@/lib/seo";
 
 const sans = Instrument_Sans({
   subsets: ["latin"],
@@ -31,29 +33,14 @@ export async function generateMetadata({
   const dict = getDictionary(locale);
 
   return {
+    ...pageMeta({ title: dict.meta.title, description: dict.meta.description, path: `/${locale}` }),
     metadataBase: new URL(SITE_URL),
     title: {
       default: dict.meta.title,
       // Les pages internes n'ont qu'a fournir leur propre titre.
       template: `%s · 4Lab`,
     },
-    description: dict.meta.description,
-    openGraph: {
-      title: dict.meta.title,
-      description: dict.meta.description,
-      type: "website",
-      url: `/${locale}`,
-      siteName: "4Lab",
-      locale: "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dict.meta.title,
-      description: dict.meta.description,
-    },
-    alternates: {
-      canonical: `/${locale}`,
-    },
+    robots: { googleBot: { "max-image-preview": "large" } },
   };
 }
 
@@ -77,6 +64,7 @@ export default async function RootLayout({
         </noscript>
       </head>
       <body>
+        <JsonLd data={organizationLd} />
         {/* Premier élément focusable de la page : permet de sauter la nav au clavier. */}
         <a
           href="#main"

@@ -10,12 +10,21 @@ import type { Locale } from "./dictionary";
 
 export const pagesEn = {
   work: {
+    metaTitle: "Work: Campaigns, Photography and Film in Morocco",
+    metaDescription:
+      "Campaigns, brand film, event identity and product photography by 4Lab for Red Bull Morocco, Wydad AC, Le Temple, Beyond Fears and Sneaks Plus.",
     eyebrow: "ALL PROJECTS",
     title: "Work",
     intro:
       "Brand identity, campaigns, content, photography and film. Each project sets out the brief, our role and what we delivered.",
   },
   services: {
+    metaTitle: "Digital Agency Services in Morocco",
+    metaDescription:
+      "Brand strategy, websites and e-commerce, content, paid media, SEO and AI search, automation and A/B testing. Seven capabilities, one agency in Casablanca.",
+    backToServices: "All capabilities",
+    questionsTitle: "Questions we are asked",
+    readingTitle: "Further reading",
     eyebrow: "CAPABILITIES",
     title: "Seven capabilities,\none partnership.",
     intro:
@@ -44,6 +53,9 @@ export const pagesEn = {
     ctaButton: "Schedule a conversation",
   },
   studio: {
+    metaTitle: "Our Approach: Continuous Brand Intelligence",
+    metaDescription:
+      "How 4Lab works: evidence before opinion, controlled experiments, and people who decide. Meet the founders and read our answers to frequent questions.",
     eyebrow: "APPROACH",
     title: "Brands are\nnever finished.",
     intro:
@@ -92,7 +104,7 @@ export const pagesEn = {
           after: "across our partnerships.",
         },
         {
-          name: "Mehdi Sefraoui",
+          name: "El Mehdi Safraoui",
           headline: "The business.",
           before: "Leads the",
           mark: "consulting practice",
@@ -104,7 +116,22 @@ export const pagesEn = {
     partnerBody:
       "Arrioph is our consulting partner. When an issue extends beyond the brand to the organization of the company or its internal systems, we address it together.",
   },
+  insights: {
+    metaTitle: "Insights on E-commerce, Search and Conversion",
+    metaDescription:
+      "Practical articles from 4Lab for companies that sell online in Morocco: conversion, cash on delivery, A/B testing, AI search and choosing an agency.",
+    title: "Insights",
+    intro:
+      "What we would tell a leadership team before any contract is signed. Each article takes one decision, sets out the evidence and cites its sources.",
+    back: "All insights",
+    related: "How we work on this",
+    sources: "Sources",
+    minutes: "min read",
+  },
   contact: {
+    metaTitle: "Contact Our Casablanca and Paris Team",
+    metaDescription:
+      "Describe the business issue you are facing, or choose a time for a thirty-minute first conversation with 4Lab. No formal brief is required.",
     eyebrow: "CONTACT",
     title: "Begin with a question.",
     intro:

@@ -8,6 +8,7 @@ const nextConfig = {
       { pathname: "/brand/**", search: "" },
       { pathname: "/clients/**", search: "" },
       { pathname: "/team/**", search: "" },
+      { pathname: "/insights/**", search: "" },
       { pathname: "/work/**", search: "" },
     ],
     qualities: [75],

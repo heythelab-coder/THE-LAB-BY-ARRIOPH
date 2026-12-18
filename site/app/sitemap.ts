@@ -1,24 +1,20 @@
 import type { MetadataRoute } from "next";
+import { ARTICLES } from "@/content/articles";
 import { locales } from "@/content/dictionary";
 import { PROJECTS } from "@/content/projects";
+import { SERVICES } from "@/content/services";
 import { SITE_URL } from "@/content/site";
 
+/** Pas de date sur les pages fixes : une date qui change a chaque publication n'apprend rien a Google. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    { path: "", priority: 1 },
-    { path: "/work", priority: 0.9 },
-    { path: "/services", priority: 0.9 },
-    { path: "/studio", priority: 0.8 },
-    { path: "/contact", priority: 0.8 },
-    ...PROJECTS.map((project) => ({ path: `/work/${project.slug}`, priority: 0.7 })),
+  const paths: { path: string; lastModified?: string }[] = [
+    ...["", "/work", "/services", "/studio", "/insights", "/contact"].map((path) => ({ path })),
+    ...SERVICES.map(({ slug }) => ({ path: `/services/${slug}` })),
+    ...PROJECTS.map(({ slug }) => ({ path: `/work/${slug}` })),
+    ...ARTICLES.map(({ slug, date }) => ({ path: `/insights/${slug}`, lastModified: date })),
   ];
 
   return locales.flatMap((locale) =>
-    paths.map(({ path, priority }) => ({
-      url: `${SITE_URL}/${locale}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority,
-    })),
+    paths.map(({ path, lastModified }) => ({ url: `${SITE_URL}/${locale}${path}`, lastModified })),
   );
 }

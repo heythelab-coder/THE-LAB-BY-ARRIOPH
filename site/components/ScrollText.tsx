@@ -105,10 +105,11 @@ export default function ScrollText({
   return (
     <Tag
       ref={ref}
-      aria-label={text}
       className={`scroll-fill ${className}`}
       style={{ "--from": from, "--feather": feather } as CSSProperties}
     >
+      {/* Le texte entier pour les lecteurs d'ecran et les moteurs de recherche. */}
+      <b className="sr-only font-normal">{text}</b>
       {[...text].map((char, i) =>
         char === " " ? (
           " "

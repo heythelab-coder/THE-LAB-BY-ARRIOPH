@@ -44,7 +44,7 @@ export const CONTACT: {
       label: "FR",
       display: "+33 6 66 11 12 91",
       href: "+33666111291",
-      name: "Mehdi Sefraoui",
+      name: "El Mehdi Safraoui",
     },
   ],
 };

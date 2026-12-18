@@ -18,5 +18,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|favicon.ico|logo.png|work|.*\\..*).*)"],
+  // Les fichiers de `public` ont tous un point dans leur nom : inutile de les nommer.
+  matcher: ["/((?!_next|.*\\..*).*)"],
 };
