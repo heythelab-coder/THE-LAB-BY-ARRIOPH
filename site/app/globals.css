@@ -480,19 +480,11 @@
   view-transition-name: nav;
 }
 
-/* ---------- Curseur personnalisé ----------
-   Le curseur natif est masqué seulement quand le curseur maison est réellement
-   monté (souris + pas de prefers-reduced-motion). Les champs de saisie gardent
-   le leur : sans le curseur en I, on ne sait plus où l'on écrit. */
-html[data-cursor="custom"],
-html[data-cursor="custom"] * {
+/* La souris normale reste partout, sauf sur un projet, où la pastille « View »
+   (components/Cursor.tsx) la remplace. */
+html[data-cursor="custom"] [data-cursor="view"][data-cursor-label],
+html[data-cursor="custom"] [data-cursor="view"][data-cursor-label] * {
   cursor: none;
-}
-
-html[data-cursor="custom"] input,
-html[data-cursor="custom"] textarea,
-html[data-cursor="custom"] select {
-  cursor: auto;
 }
 
 /* Le flou animé coûte cher sur mobile : on garde le dégradé, on coupe le mouvement. */

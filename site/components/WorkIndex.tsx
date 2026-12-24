@@ -141,7 +141,6 @@ export default function WorkIndex({
             <li key={project.slug} className="border-b border-line">
               <Link
                 href={`/${locale}/work/${project.slug}`}
-                data-cursor="hidden"
                 onMouseEnter={() => setActive(index)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(index)}
