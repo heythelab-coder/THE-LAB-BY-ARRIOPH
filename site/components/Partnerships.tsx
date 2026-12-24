@@ -11,10 +11,13 @@ export default function Partnerships({
   dict,
   locale,
   detailed = false,
+  badge,
 }: {
   dict: Dictionary;
   locale: Locale;
   detailed?: boolean;
+  /** Pose un badge sur le premier modele : celui que l'on recommande au profil du visiteur. */
+  badge?: string;
 }) {
   const copy = dict.partnerships;
 
@@ -32,7 +35,17 @@ export default function Partnerships({
       <ul className="mt-14 grid gap-5 md:grid-cols-2">
         {copy.models.map((model, i) => (
           <Reveal as="li" key={model.name} delay={i * 110} className="h-full">
-            <div className="flex h-full flex-col rounded-[20px] border border-line bg-surface p-6 md:p-9">
+            <div
+              className={`flex h-full flex-col rounded-[20px] border bg-surface p-6 transition-colors duration-700 md:p-9 ${
+                badge && i === 0 ? "border-paper/40" : "border-line"
+              }`}
+            >
+              {badge && i === 0 && (
+                <p className="t-meta mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1 text-ink">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#2fd27a]" />
+                  {badge}
+                </p>
+              )}
               <h3 className="t-h2">{model.name}</h3>
               <p className="t-body mt-4 max-w-[36ch] text-paper/65">{model.forWho}</p>
 

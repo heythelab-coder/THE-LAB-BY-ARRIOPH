@@ -196,6 +196,17 @@ export const pagesEn = {
       },
     },
   },
+  // Le brouillon tire de la visite, propose sur la page contact.
+  visitNote: {
+    title: "You don't have to start from a blank page. Your visit already says this:",
+    problem: "The problem I stopped on: “{x}”",
+    services: "Capabilities I looked at: {x}",
+    work: "Projects I looked at: {x}",
+    article: "Article I read: {x}",
+    add: "Add it to my message",
+    added: "Added. Edit it as you like.",
+    privacy: "We only receive it if you add it and send the form.",
+  },
   booking: {
     dateLabel: "Preferred date",
     slotLabel: "Time slot",

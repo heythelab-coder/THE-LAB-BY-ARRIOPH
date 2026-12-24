@@ -31,11 +31,13 @@ export default function NextAvailability({
 
   return (
     <p className="eyebrow flex items-center gap-2 text-paper/60 [[data-theme=dark]_&]:text-paper/90">
-      {/* Point vivant : signale une disponibilite reelle, pas un slogan. */}
-      <span aria-hidden className="relative flex h-[6px] w-[6px]">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
-        <span className="relative inline-flex h-[6px] w-[6px] rounded-full bg-accent" />
-      </span>
+      {/* La fleur du paysage : elle s'ouvre, comme le creneau. */}
+      <svg aria-hidden viewBox="0 0 20 20" className="flower-open h-[17px] w-[17px] shrink-0">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <circle key={a} cx="10" cy="5" r="3.7" fill="#ff8f5a" transform={`rotate(${a} 10 10)`} />
+        ))}
+        <circle cx="10" cy="10" r="3" fill="#ffd23f" />
+      </svg>
       {label} <span className="capitalize text-paper/80 [[data-theme=dark]_&]:text-paper">{formatDate(date, locale)}</span>
     </p>
   );

@@ -1,0 +1,151 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#0b4468"><script>
+// Peint les trois plans de la page /community (fond, personnages, fleurs de devant).
+// Tout est dessine ici : aucune image source. `node paint.cjs` regenere les fichiers.
+const W = 2560, H = 1200;
+let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const rr = (a, b) => a + (b - a) * R(), pick = (a) => a[Math.floor(R() * a.length)];
+const make = () => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c.getContext("2d", { willReadFrequently: true }); };
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const css = (c, a = 1) => `rgba(${c.map((v) => Math.max(0, Math.min(255, v)) | 0).join(",")},${a})`;
+const LIGHTS = [[1490, 780, 420], [625, 800, 260], [2205, 800, 240]];
+const lit = (x, y) => Math.min(1, LIGHTS.reduce((s, [lx, ly, r]) => s + Math.exp(-((x - lx) ** 2 + ((y - ly) * 1.25) ** 2) / (r * r)), 0));
+
+/* Un coup de pinceau : quelques poils paralleles, de teinte legerement differente. */
+function stroke(g, x, y, len, wid, ang, col, a = 1) {
+  g.save(); g.translate(x, y); g.rotate(ang); g.lineCap = "round";
+  const n = Math.max(2, Math.round(wid / 2.6)), bend = rr(-.18, .18) * len;
+  for (let i = 0; i < n; i++) {
+    const o = (i / (n - 1) - .5) * wid * .82, k = rr(-13, 13);
+    g.strokeStyle = css(col.map((v) => v + k), a * rr(.72, 1)); g.lineWidth = wid / n * 1.75;
+    g.beginPath(); g.moveTo(-len / 2 + rr(-2, 3), o); g.quadraticCurveTo(0, o + bend, len / 2 + rr(-4, 2), o); g.stroke();
+  }
+  g.restore();
+}
+
+/* Repeint un dessin a plat avec des coups de pinceau qui suivent ses formes. */
+function paintOver(src, g) {
+  const d = src.getImageData(0, 0, W, H).data, at = (x, y) => (Math.min(H - 1, Math.max(0, y | 0)) * W + Math.min(W - 1, Math.max(0, x | 0))) * 4;
+  const lum = (x, y) => { const i = at(x, y); return (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) * d[i + 3] / 255; };
+  g.globalAlpha = .96; g.drawImage(src.canvas, 0, 0); g.globalAlpha = 1;
+  for (const [step, wid, len, need] of [[13, 15, 34, 0], [8, 9, 22, 7], [5, 4.6, 13, 20], [3.4, 2.7, 8, 42]]) {
+    const list = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) { const px = x + rr(-step, step) * .6, py = y + rr(-step, step) * .6; if (d[at(px, py) + 3] > 200) list.push([px, py]); }
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    for (const [x, y] of list) {
+      const s = Math.max(2, step * .7), gx = lum(x + s, y) - lum(x - s, y), gy = lum(x, y + s) - lum(x, y - s), m = Math.hypot(gx, gy);
+      if (m < need) continue;
+      const i = at(x, y), ang = m > 5 ? Math.atan2(gy, gx) + Math.PI / 2 : .9 + rr(-.35, .35);
+      // Un trait ne sort jamais de la silhouette.
+      const ex = Math.cos(ang) * len / 2, ey = Math.sin(ang) * len / 2, k = d[at(x + ex, y + ey) + 3] > 120 && d[at(x - ex, y - ey) + 3] > 120 ? 1 : .35;
+      stroke(g, x, y, len * k, wid * (k < 1 ? .6 : 1), ang, [d[i], d[i + 1], d[i + 2]].map((v) => v + rr(-7, 7)), .85);
+    }
+  }
+}
+
+/* ---- Fleurs ---- */
+const PETALS = ["#f7c325", "#ffdb57", "#f5a21d", "#ef7d1a", "#d9481c", "#ffe9a3", "#f2b632", "#c93a22", "#f08a5a"].map(hex);
+const GREENS = ["#2c4a26", "#46602a", "#1e3a2b", "#6b7a2c", "#33553a"].map(hex);
+function shade(col, x, y, depth) { // lumiere chaude des ecrans, bleu de la nuit ailleurs
+  const l = lit(x, y); return mix(mix(col.map((v) => v * depth), [16, 54, 78], .36 * (1 - l)), [255, 224, 140], .16 * l).map((v) => v * (.74 + .42 * l));
+}
+function bloom(g, x, y, r, depth) {
+  const c = shade(pick(PETALS), x, y, depth), n = 5 + Math.floor(R() * 3), a0 = R() * 6.3, sq = rr(.55, .95);
+  for (let i = 0; i < n; i++) { const a = a0 + i / n * 6.283; stroke(g, x + Math.cos(a) * r * .55, y + Math.sin(a) * r * .55 * sq, r * .95, r * .62, Math.atan2(Math.sin(a) * sq, Math.cos(a)), c.map((v) => v * rr(.8, 1.14))); }
+  stroke(g, x, y, r * .35, r * .4, 0, shade(hex("#8a3d12"), x, y, depth));
+}
+function meadow(g, top, count, size, depth, base) {
+  const body = g.createLinearGradient(0, 780, 0, H); body.addColorStop(0, css(shade([44, 60, 34], 1300, 1000, depth * .8))); body.addColorStop(1, css([10, 22, 24]));
+  g.fillStyle = body; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 10) g.lineTo(x, top(x) + base + Math.sin(x * .09) * 7 + Math.sin(x * .031) * 10); g.lineTo(W, H); g.fill();
+  const items = []; for (let i = 0; i < count; i++) { const x = rr(-20, W + 20); items.push([x, top(x) + Math.pow(R(), .8) * (H + 30 - top(x)) + rr(-26, 12)]); }
+  items.sort((a, b) => a[1] - b[1]);
+  for (const [x, y] of items) {
+    const near = .55 + .75 * (y - 760) / 440, r = size * near * rr(.55, 1.25);
+    for (let k = 0; k < 3; k++) stroke(g, x + rr(-r, r) * 1.5, y + rr(.3, 2.2) * r, r * rr(1.3, 2.8), r * .24, -1.57 + rr(-.6, .6), shade(pick(GREENS), x, y, depth));
+    const f = R(); if (f < .6) bloom(g, x, y, r, depth); else if (f < .86) for (let k = 0; k < 6; k++) stroke(g, x + rr(-r, r) * 1.2, y + rr(-r, r), r * .5, r * .42, R() * 3, shade(pick(PETALS), x, y, depth)); 
+  }
+}
+/* Quelques tiges hautes qui depassent de la masse. */
+function tall(g, xs, top, h, size, depth) {
+  for (const x0 of xs) { const y0 = top(x0) + 60, hh = h * rr(.6, 1.15), b = rr(-34, 34);
+    g.strokeStyle = css(shade([62, 84, 40], x0, y0, depth)); g.lineWidth = size * .16; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + b * .1, y0 - hh * .6, x0 + b, y0 - hh); g.stroke();
+    for (let k = 1; k < 5; k++) stroke(g, x0 + b * (k / 5) ** 2 + rr(-10, 10), y0 - hh * k / 5, size * 1.1, size * .3, rr(-.9, .9), shade(pick(GREENS), x0, y0, depth));
+    bloom(g, x0 + b, y0 - hh, size * rr(.8, 1.1), depth); if (R() < .6) bloom(g, x0 + b + rr(-22, 22), y0 - hh + rr(18, 40), size * .65, depth); }
+}
+
+/* ---- Personnages, livres, ordinateurs (a plat, repeints ensuite) ---- */
+const P = (g, pts, fill) => { g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 6) g.bezierCurveTo(...pts.slice(i, i + 6)); g.closePath(); g.fillStyle = fill; g.fill(); };
+const line = (g, pts, col, w, blur = 0) => { g.save(); g.filter = blur ? `blur(${blur}px)` : "none"; g.strokeStyle = col; g.lineWidth = w; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 4) g.quadraticCurveTo(...pts.slice(i, i + 4)); g.stroke(); g.restore(); };
+const grad = (g, x0, y0, x1, y1, stops) => { const l = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, c]) => l.addColorStop(o, c)); return l; };
+function clip(g, draw, inside) { g.save(); draw(); g.clip(); inside(); g.restore(); }
+
+/* De dos, tourne vers la droite. Repere local : 0,0 = base du dos. */
+function sitter(g, x, y, s, o) {
+  g.save(); g.translate(x, y); g.scale(s * (o.flip ? -1 : 1), s);
+  const [dark, midc, light, warm] = o.shirt;
+  // bras du fond
+  line(g, [118, -300, 210, -215, 296, -118], midc, 58); line(g, [296, -118, 340, -104, 392, -112], o.skin, 26);
+  // buste
+  const torso = () => { g.beginPath(); g.moveTo(-34, -418); g.bezierCurveTo(-96, -398, -146, -376, -164, -318); g.bezierCurveTo(-190, -224, -186, -90, -182, 40); g.lineTo(152, 40); g.bezierCurveTo(158, -80, 176, -200, 160, -300); g.bezierCurveTo(150, -366, 98, -392, 50, -414); g.closePath(); };
+  torso(); g.fillStyle = grad(g, -190, -200, 175, -250, [[0, dark], [.42, midc], [.78, light], [1, warm]]); g.fill();
+  clip(g, torso, () => {
+    // plis : ombres longues qui partent des epaules, puis lumiere a cote
+    for (const f of [[-120, -350, -112, -210, -146, -20], [-62, -372, -30, -230, -74, 30], [18, -350, 34, -220, 6, 30], [84, -330, 84, -190, 104, 20]]) { g.globalAlpha = .5; line(g, f, dark, 15, 9); g.globalAlpha = .4; line(g, f.map((v, i) => i % 2 ? v : v + 17), light, 6, 5); g.globalAlpha = 1; }
+    line(g, [-150, -130, -60, -96, 60, -140], dark, 13, 6); line(g, [-140, -52, -20, -20, 120, -70], dark, 15, 7); line(g, [-30, -404, 10, -388, 52, -402], dark, 12, 3);
+    line(g, [158, -330, 178, -190, 152, 30], warm, 22, 8);
+  });
+  // bras proche
+  g.lineJoin = "round"; line(g, [128, -322, 196, -210, 232, -96], midc, 84); line(g, [150, -330, 224, -220, 262, -104], light, 26, 5); line(g, [106, -290, 158, -190, 206, -76], dark, 16, 6);
+  line(g, [226, -92, 290, -70, 366, -92], midc, 56); line(g, [236, -112, 300, -92, 366, -108], warm, 13, 3); line(g, [366, -94, 396, -96, 424, -106], o.skin, 30);
+  // cou, visage de trois quarts arriere
+  P(g, [-30, -404, -24, -440, -24, -470, -22, -500, 20, -500, 50, -480, 58, -470, 52, -440, 54, -424, 62, -404, 30, -390, 0, -390, -30, -404], grad(g, -30, 0, 66, 0, [[0, o.skinDark], [.6, o.skin], [1, o.skinLight]]));
+  P(g, [10, -560, 66, -580, 100, -560, 98, -528, 98, -508, 108, -500, 104, -488, 98, -462, 66, -446, 36, -452, 14, -470, 6, -520, 10, -560], grad(g, 20, 0, 108, 0, [[0, o.skin], [1, o.skinLight]]));
+  P(g, [16, -528, 36, -546, 48, -522, 38, -498, 28, -484, 14, -500, 16, -528], o.skinDark);
+  if (o.glasses) { line(g, [30, -530, 62, -538, 92, -534], "#1a1412", 5); g.strokeStyle = "#1a1412"; g.lineWidth = 5; g.beginPath(); g.ellipse(95, -526, 9, 16, 0, 0, 7); g.stroke(); }
+  // cheveux
+  const hair = o.hair;
+  if (o.long) P(g, [-70, -560, -112, -480, -106, -380, -128, -262, -92, -228, -40, -236, 2, -258, 26, -330, 24, -420, 34, -500, 30, -580, -30, -600, -70, -560], hair);
+  P(g, [96, -566, 104, -612, 60, -650, 6, -652, -52, -652, -94, -612, -92, -552, -92, -506, -70, -468, -34, -462, -8, -458, 8, -480, 14, -512, 22, -536, 40, -544, 52, -556, 70, -560, 86, -560, 96, -566], hair);
+  if (o.curly) for (let i = 0; i < 46; i++) { const a = rr(2.5, 6.5), q = rr(.72, 1.08); g.fillStyle = i % 3 ? hair : o.hairLight; g.beginPath(); g.arc(Math.cos(a) * 92 * q, -556 + Math.sin(a) * 92 * q, rr(11, 21), 0, 7); g.fill(); }
+  for (const [a, b, c, d2, e, f] of [[-64, -596, -20, -638, 44, -624], [-76, -556, -60, -520, -34, -486], [-30, -616, -34, -560, -16, -500], [20, -622, 66, -622, 88, -586]]) line(g, [a, b, c, d2, e, f], o.hairLight, 7, 3);
+  line(g, [70, -632, 104, -612, 98, -574], "#e2a544", 6, 3);
+  if (o.long) { line(g, [-60, -480, -86, -380, -84, -262], o.hairLight, 9, 4); line(g, [-10, -470, -22, -380, -40, -256], o.hairLight, 7, 4); line(g, [22, -440, 20, -350, 0, -270], "#c98a3c", 6, 3); }
+  g.restore();
+}
+function laptop(g, q, on) { // q : 4 coins de l'ecran
+  const path = (k) => { const cx = (q[0] + q[4]) / 2, cy = (q[1] + q[5]) / 2; g.beginPath(); for (let i = 0; i < 8; i += 2) g[i ? "lineTo" : "moveTo"](cx + (q[i] - cx) * k, cy + (q[i + 1] - cy) * (1 + (k - 1) * 1.5)); g.closePath(); };
+  path(1.07); g.fillStyle = "#3a4650"; g.fill(); path(1.045); g.fillStyle = on ? "#6d5a34" : "#141d26"; g.fill();
+  path(1); g.fillStyle = on ? grad(g, q[0], q[1], q[4], q[5], [[0, "#fff6c4"], [.45, "#ffe680"], [1, "#f9c23c"]]) : grad(g, q[0], q[1], q[4], q[5], [[0, "#2a4358"], [.5, "#182a3a"], [1, "#0f1c28"]]); g.fill();
+  g.beginPath(); g.moveTo(q[6] - 14, q[7] + 8); g.lineTo(q[4] + 14, q[5] + 8); g.lineTo(q[4] + 26, q[5] + 46); g.lineTo(q[6] - 40, q[7] + 50); g.closePath(); g.fillStyle = on ? "#8b7440" : "#26343f"; g.fill();
+}
+const COVERS = ["#8d3b24", "#c98f3d", "#3c5a55", "#d8c08a", "#5b2a24", "#b8622b", "#28465c", "#e0a546"];
+function books(g, x, y, n, w) { for (let i = 0; i < n; i++) { const h = rr(17, 30), ww = w * rr(.84, 1.08), ox = rr(-11, 11), c = hex(pick(COVERS)), l = .55 + .6 * lit(x, y); y -= h;
+  g.fillStyle = css(c.map((v) => v * l)); g.fillRect(x - ww / 2 + ox, y, ww, h - 1.5); g.fillStyle = css([238, 214, 160].map((v) => v * l)); g.fillRect(x - ww / 2 + ox + 9, y + 5, ww - 12, h - 11); g.fillStyle = css(c.map((v) => v * l * .6)); g.fillRect(x - ww / 2 + ox, y + h - 5, ww, 4); } }
+function chair(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); const w = "#7a4a26", hi = "#d99a4e", dk = "#3f2516";
+  for (const [c, ww, o] of [[dk, 21, 3], [w, 16, 0], [hi, 4, -5]]) { line(g, [-104 + o, 60, -112 + o, -130, -92 + o, -262, -40, -330, 0, -330, 40, -330, 92 + o, -262, 112 + o, -130, 104 + o, 60], c, ww); }
+  for (const dx of [-48, 0, 48]) { line(g, [dx * 1.05, -40, dx, -180, dx * .86, -318], dk, 13); line(g, [dx * 1.05 - 1, -40, dx - 1, -180, dx * .86 - 1, -318], w, 9); line(g, [dx - 3, -60, dx - 3, -180, dx * .86 - 3, -300], hi, 2.4); }
+  P(g, [-122, -46, -60, -68, 60, -68, 122, -46, 128, -20, 122, -10, 116, -4, 50, 6, -50, 6, -116, -4, -122, -10, -128, -20, -122, -46], grad(g, -120, 0, 120, 0, [[0, dk], [.6, w], [1, hi]])); g.restore(); }
+
+window.paint = () => {
+  const backTop = (x) => 838 + Math.sin(x * .0043 + 1) * 24 + Math.sin(x * .011) * 12, frontTop = (x) => 990 - 105 * Math.pow(Math.abs(x - 1330) / 1330, 2.2) + Math.sin(x * .0062) * 18 + Math.sin(x * .017) * 9;
+  const back = make(); meadow(back, backTop, 3400, 15, .8, 20); tall(back, Array.from({ length: 70 }, () => rr(0, W)), backTop, 105, 14, .85);
+  const flat = make();
+  books(flat, 205, 935, 9, 175); books(flat, 1765, 935, 8, 190); books(flat, 2500, 960, 13, 170);
+  laptop(flat, [548, 742, 706, 734, 712, 846, 556, 858], true);
+  sitter(flat, 408, 960, .6, { shirt: ["#6d2a2b", "#b04a38", "#de7a4c", "#ffc877"], skin: "#c98a5c", skinDark: "#8a5638", skinLight: "#f5c284", hair: "#2a1713", hairLight: "#6b3a22", long: true });
+  laptop(flat, [2130, 742, 2282, 748, 2276, 858, 2124, 848], true);
+  sitter(flat, 2408, 965, .58, { flip: true, shirt: ["#12312f", "#23544a", "#4b8264", "#d8c26a"], skin: "#a8693f", skinDark: "#6d3f27", skinLight: "#dfa066", hair: "#17110f", hairLight: "#4a2f22", curly: true });
+  laptop(flat, [1332, 668, 1642, 654, 1652, 872, 1346, 892], true);
+  sitter(flat, 1040, 1035, .98, { shirt: ["#2f5f8a", "#6fa3c4", "#c3dbe0", "#ffe6a6"], skin: "#c98d62", skinDark: "#8b5a3f", skinLight: "#f8c98c", hair: "#1b1412", hairLight: "#56382a", glasses: true });
+  laptop(flat, [1888, 792, 2062, 786, 2068, 908, 1896, 918], false); chair(flat, 1944, 1090, .8);
+  const fig = make(); paintOver(flat, fig);
+  // Nuit autour, lumiere chaude pres des ecrans.
+  const night = (g, base) => { const m = make(); m.fillStyle = base; m.fillRect(0, 0, W, H); m.globalCompositeOperation = "lighter";
+    for (const [x, y, r] of LIGHTS) { const l = m.createRadialGradient(x, y, 0, x, y, r * 1.5); l.addColorStop(0, "rgba(190,135,60,1)"); l.addColorStop(.45, "rgba(110,72,28,1)"); l.addColorStop(1, "rgba(0,0,0,0)"); m.fillStyle = l; m.fillRect(0, 0, W, H); }
+    const a = make(); a.drawImage(g.canvas, 0, 0); g.globalCompositeOperation = "multiply"; g.drawImage(m.canvas, 0, 0); g.globalCompositeOperation = "destination-in"; g.drawImage(a.canvas, 0, 0); g.globalCompositeOperation = "source-over"; };
+  night(back, "#6f8bb0"); night(fig, "#7d98bd");
+  const front = make(); meadow(front, frontTop, 1500, 25, 1.02, 34); tall(front, Array.from({ length: 58 }, () => { const s = R() < .5 ? 0 : 1; return s ? rr(1690, W) : rr(0, 900); }).filter((x) => Math.abs(x - 1950) > 110), frontTop, 150, 22, 1.05);
+  night(front, "#8d9cb4");
+  return [back, fig, front].map((g) => g.canvas.toDataURL("image/png"));
+};
+</script>

@@ -114,7 +114,7 @@ export default async function ArticlePage({ params }: Props) {
       />
 
       <article>
-        <header className="container-lab pb-10 pt-[136px] md:pt-[176px]">
+        <header data-visit="article" data-visit-label={article.title} className="container-lab pb-10 pt-[136px] md:pt-[176px]">
           <Link href={`/${locale}/insights`} className="eyebrow hover:text-paper">
             ← {copy.back}
           </Link>

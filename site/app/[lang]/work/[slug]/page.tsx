@@ -63,7 +63,7 @@ export default async function ProjectPage({
           { name: copy.title, path: `/${locale}/work/${slug}` },
         ])}
       />
-      <header className="container-lab pb-12 pt-[136px] md:pt-[176px]">
+      <header data-visit="work" data-visit-label={copy.title} className="container-lab pb-12 pt-[136px] md:pt-[176px]">
         <Reveal>
           <Link
             href={`/${locale}/work`}

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import RevealText from "@/components/RevealText";
 import ContactForm from "@/components/ContactForm";
+import VisitNote from "@/components/VisitNote";
 import WorldView from "@/components/WorldView";
 import Reveal from "@/components/Reveal";
-import { locales, resolveLocale } from "@/content/dictionary";
+import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { getPages } from "@/content/pages";
 import { pageMeta } from "@/lib/seo";
 import { CONTACT, SOCIALS } from "@/content/site";
@@ -117,7 +118,8 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             </div>
           </Reveal>
 
-          <div className="mt-14">
+          <div className="mt-14 space-y-10">
+            <VisitNote copy={pages.visitNote} problems={Object.fromEntries(getDictionary(locale).needs.items.map((n) => [n.id, n.q]))} />
             <ContactForm copy={pages.form} booking={pages.booking} locale={locale} />
           </div>
         </div>

@@ -516,3 +516,41 @@ html[data-cursor="custom"] select {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---- L'attention du site (lib/visit.ts) ---- */
+/* Un message d'un fondateur : il glisse comme une notification, ecrit, puis parle. */
+@keyframes message-in {
+  from { opacity: 0; transform: translateX(24px) scale(0.97); }
+}
+.message-in { animation: message-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: 100% 100%; }
+@keyframes message-text {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.message-text { animation: message-text 0.35s ease-out both; }
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.3; transform: none; }
+  30% { opacity: 0.9; transform: translateY(-3px); }
+}
+.typing i { width: 6px; height: 6px; border-radius: 999px; background: #0e121c; animation: typing 1s ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: 0.14s; }
+.typing i:nth-child(3) { animation-delay: 0.28s; }
+
+/* La fleur de la prochaine disponibilite s'ouvre et se referme lentement. */
+@keyframes flower-open {
+  0%, 100% { transform: scale(0.82) rotate(-10deg); }
+  50% { transform: scale(1) rotate(14deg); }
+}
+.flower-open { animation: flower-open 5s ease-in-out infinite; }
+
+/* Ce qui vient d'etre remarque est surligne, comme au marqueur, puis s'efface. */
+@keyframes noticed {
+  0% { background-size: 0% 100%; }
+  35%, 70% { background-size: 100% 100%; background-position: 0 0; }
+  100% { background-size: 100% 100%; background-color: transparent; opacity: 1; }
+}
+[data-noticed] {
+  background-image: linear-gradient(90deg, rgb(143 193 255 / 0.4), rgb(166 220 99 / 0.35));
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  animation: noticed 3.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

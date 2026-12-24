@@ -5,6 +5,7 @@ import Reveal from "./Reveal";
 import RevealText from "./RevealText";
 import { loopInView } from "@/lib/gl";
 import { learn, pick, shares } from "@/lib/learn";
+import { notice } from "@/lib/visit";
 import { drawFlower, drawRider, LOOKS, PETALS } from "@/lib/rider";
 import type { Dictionary } from "@/content/dictionary";
 
@@ -179,7 +180,10 @@ export default function LiveTest({ dict }: { dict: Dictionary }) {
                 key={route}
                 type="button"
                 aria-pressed={wanted === i}
-                onClick={() => setWanted(i)}
+                onClick={(e) => {
+                  setWanted(i);
+                  if (i !== wanted) notice("test", { choice: route }, { el: e.currentTarget });
+                }}
                 className={`rounded-[12px] border p-4 text-left transition-colors duration-300 ${
                   wanted === i ? "border-paper bg-ink" : "border-line hover:border-paper/40"
                 }`}

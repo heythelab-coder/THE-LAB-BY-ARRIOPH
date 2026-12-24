@@ -1,6 +1,6 @@
 import Reveal from "./Reveal";
 import RevealText from "./RevealText";
-import ActionLink from "./ActionLink";
+import LivingCta from "./LivingCta";
 import NextAvailability from "./NextAvailability";
 import WorldView from "./WorldView";
 import { CONTACT } from "@/content/site";
@@ -23,6 +23,7 @@ export default function ClosingCta({
       }`}
     >
       <RevealText
+        key={dict.cta.title}
         as="h2"
         text={dict.cta.title}
         className={`t-h1 ${plain ? "max-w-[18ch]" : "max-w-[11ch]"}`}
@@ -35,7 +36,7 @@ export default function ClosingCta({
         delay={300}
         className={`pointer-events-auto mt-8 flex flex-col gap-5 ${plain ? "items-center" : "items-start"}`}
       >
-        <ActionLink href={`/${locale}/contact`} label={dict.cta.button} withArrow />
+        <LivingCta href={`/${locale}/contact`} label={dict.cta.button} lighter={dict.cta.lighter} last />
         <a
           href={`mailto:${CONTACT.email}`}
           className={`group t-body hover:text-paper ${plain ? "text-paper/65" : ""}`}

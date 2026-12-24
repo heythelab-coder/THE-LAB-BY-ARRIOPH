@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 type Chapter = { id: string; label: string };
@@ -23,6 +24,8 @@ type Chapter = { id: string; label: string };
 export default function ChapterRail() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [active, setActive] = useState(0);
+  // Le rail vit dans le layout : il relit les chapitres a chaque page.
+  const pathname = usePathname();
 
   useEffect(() => {
     const found = Array.from(document.querySelectorAll<HTMLElement>("[data-chapter]")).map(
@@ -34,7 +37,7 @@ export default function ChapterRail() {
       },
     );
     setChapters(found);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (chapters.length === 0) return;

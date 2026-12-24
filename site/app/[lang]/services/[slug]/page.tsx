@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: Props) {
         ])}
       />
 
-      <header className="container-lab pb-14 pt-[136px] md:pt-[176px]">
+      <header data-visit="service" data-visit-label={copy.title} className="container-lab pb-14 pt-[136px] md:pt-[176px]">
         <Link href={`/${locale}/services`} className="eyebrow hover:text-paper">
           ← {pages.services.backToServices}
         </Link>

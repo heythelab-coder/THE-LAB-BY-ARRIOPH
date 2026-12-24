@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import Entrance from "@/components/Entrance";
 import ChapterRail from "@/components/ChapterRail";
+import Concierge from "@/components/Concierge";
 import PageTransitions from "@/components/PageTransitions";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
 import { SITE_URL, CONTACT } from "@/content/site";
@@ -92,6 +93,7 @@ export default async function RootLayout({
         <Nav dict={dict} lang={locale} />
         <main id="main">{children}</main>
         <Footer dict={dict} lang={locale} />
+        <Concierge dict={dict} lang={locale} />
       </body>
     </html>
   );

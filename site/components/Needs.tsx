@@ -20,6 +20,7 @@ export default function Needs({ dict, locale }: { dict: Dictionary; locale: Loca
           <Reveal as="li" key={item.id} delay={i * 60}>
             <Link
               href={servicePath(locale, item.id)}
+              data-need={item.id}
               className="group grid gap-4 border-t border-line py-8 transition-colors duration-500 hover:border-paper/40 md:grid-cols-12 md:gap-8"
             >
               <h3 className="t-h3 max-w-[24ch] md:col-span-6">{item.q}</h3>
