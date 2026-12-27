@@ -187,7 +187,7 @@ export default function Founders({ copy }: { copy: PagesCopy["studio"]["founders
         {copy.people.map((person, i) => {
           const card = CARDS[i];
           const Portrait = card.portrait;
-          const phone = CONTACT.phones.find((p) => p.name === person.name);
+          const email = CONTACT.people.find((p) => p.name === person.name)?.email;
 
           return (
             <Reveal as="li" key={person.name} delay={i * 120} className="h-full">
@@ -210,9 +210,9 @@ export default function Founders({ copy }: { copy: PagesCopy["studio"]["founders
                     <span className="font-semibold">{person.name}</span>{" "}
                     <span className="text-paper/60">{copy.role}</span>
                   </p>
-                  {phone && (
-                    <a href={`tel:${phone.href}`} className="group t-meta nums relative mt-2 text-paper/65 hover:text-paper">
-                      <span className="link-sweep">{phone.display}</span>
+                  {email && (
+                    <a href={`mailto:${email}`} className="group t-meta relative mt-2 text-paper/65 hover:text-paper">
+                      <span className="link-sweep">{email}</span>
                     </a>
                   )}
                 </article>

@@ -25,9 +25,32 @@ export type Article = {
   service: string;
   blocks: Block[];
   sources: { label: string; href: string }[];
+  /** Recit anime a la place des paragraphes. Son texte est dans content/till.ts. */
+  story?: "till";
+  /** Duree, quand elle ne se deduit pas des paragraphes. */
+  minutes?: number;
 };
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "walmart-chatgpt-checkout",
+    title: "How Walmart moved the till out of ChatGPT",
+    metaTitle: "How Walmart's ChatGPT Checkout Works Now",
+    description:
+      "Walmart let people pay inside ChatGPT, then took the till back. Follow one order through the new system, step by step, and try both versions yourself.",
+    image: "/insights/walmart-moved-the-till.jpg",
+    imageAlt: "Illustration of a two-storey building: ChatGPT upstairs, Walmart downstairs, and a till being lowered between them",
+    date: "2026-12-27",
+    service: "experiences",
+    story: "till",
+    minutes: 3,
+    blocks: [],
+    sources: [
+      { label: "WIRED, March 18, 2026: Walmart's results with Instant Checkout, interview with Daniel Danker", href: "https://www.wired.com/story/ai-lab-walmart-openai-shaking-up-agentic-shopping-deal/" },
+      { label: "OpenAI, March 24, 2026: checkout goes back to merchants, Walmart's app in ChatGPT", href: "https://openai.com/index/powering-product-discovery-in-chatgpt/" },
+      { label: "Dialog, September 2, 2026: a hands-on test of Sparky inside ChatGPT", href: "https://www.askdialog.com/resources/club/sparky-walmart" },
+    ],
+  },
   {
     slug: "cash-on-delivery-morocco",
     title: "Cash on delivery in Morocco: the order is only half the sale",
@@ -325,5 +348,5 @@ export function getArticle(slug: string): Article | undefined {
 
 /** Minutes de lecture, a 220 mots par minute. */
 export function readingTime(article: Article): number {
-  return Math.max(1, Math.round(JSON.stringify(article.blocks).split(/\s+/).length / 220));
+  return article.minutes ?? Math.max(1, Math.round(JSON.stringify(article.blocks).split(/\s+/).length / 220));
 }

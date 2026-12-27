@@ -47,7 +47,7 @@ export default async function InsightsPage({ params }: Props) {
         </ul>
       </section>
 
-      <ClosingCta plain dict={getDictionary(locale)} locale={locale} />
+      <ClosingCta dict={getDictionary(locale)} locale={locale} />
     </>
   );
 }

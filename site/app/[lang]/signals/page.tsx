@@ -83,7 +83,7 @@ export default async function SignalsPage({ params }: { params: Promise<{ lang: 
           <Rulebook copy={copy.rules} changes={changes} />
         </section>
       </div>
-      <ClosingCta plain dict={dict} locale={locale} />
+      <ClosingCta dict={dict} locale={locale} />
     </>
   );
 }

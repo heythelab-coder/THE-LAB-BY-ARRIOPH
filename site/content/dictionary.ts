@@ -330,7 +330,12 @@ export const en = {
     socialsLabel: "Socials",
     contactLabel: "Contact",
     rights: "All rights reserved.",
-    blurb: "The internet changes. So should your brand. 4Lab is a digital agency based in Casablanca and Paris.",
+    tagline: "The internet changes. So should your brand.",
+    blurb: "4Lab is a digital agency based in Casablanca and Paris.",
+    clocks: [
+      { city: "Casablanca", zone: "Africa/Casablanca" },
+      { city: "Paris", zone: "Europe/Paris" },
+    ],
     backToTop: "Back to top ↑",
     pages: [
       { label: "Home", href: "" },

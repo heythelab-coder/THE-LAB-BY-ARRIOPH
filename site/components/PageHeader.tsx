@@ -26,37 +26,3 @@ export function SeaHeader({ title, intro }: Props) {
     </header>
   );
 }
-
-/** Services : plein ciel, titre centre dans les nuages. */
-export function SkyHeader({ title, intro }: Props) {
-  return (
-    <header className="relative flex min-h-[96svh] flex-col items-center justify-end overflow-hidden pb-16 text-center md:pb-20">
-      <WorldView name="sky" className="world-fade absolute inset-0" />
-      <div className="container-lab pointer-events-none relative">
-        <RevealText as="h1" text={title} className="t-h1" stagger={45} />
-        {intro && (
-          <Reveal delay={200}>
-            <p className="t-lead mx-auto mt-6 max-w-[58ch] text-paper/75">{intro}</p>
-          </Reveal>
-        )}
-      </div>
-    </header>
-  );
-}
-
-/** Studio : aplat de couleur bord a bord, titre a gauche, la nuee a droite. */
-export function FlockHeader({ title, intro }: Props) {
-  return (
-    <header className="relative flex min-h-[100svh] items-end overflow-hidden md:items-center">
-      <WorldView name="flock" className="absolute inset-0" />
-      <div className="container-lab pointer-events-none relative pb-10 pt-[46svh] md:py-32">
-        <RevealText as="h1" text={title} className="t-h1 max-w-[11ch]" stagger={45} />
-        {intro && (
-          <Reveal delay={200}>
-            <p className="t-lead mt-6 max-w-[40ch]">{intro}</p>
-          </Reveal>
-        )}
-      </div>
-    </header>
-  );
-}

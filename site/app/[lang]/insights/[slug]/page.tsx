@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import ArticleCard from "@/components/ArticleCard";
 import ClosingCta from "@/components/ClosingCta";
 import JsonLd from "@/components/JsonLd";
+import TillStory from "@/components/till/TillStory";
 import LivingImage from "@/components/LivingImage";
 import { ARTICLES, getArticle, readingTime, type Block } from "@/content/articles";
 import { getDictionary, locales, resolveLocale, type Locale } from "@/content/dictionary";
@@ -118,7 +119,7 @@ export default async function ArticlePage({ params }: Props) {
           <Link href={`/${locale}/insights`} className="eyebrow hover:text-paper">
             ← {copy.back}
           </Link>
-          <h1 className="t-display mt-8 max-w-[22ch]">{article.title}</h1>
+          <h1 className={article.story ? "t-h1 mt-8 max-w-[14ch]" : "t-display mt-8 max-w-[22ch]"}>{article.title}</h1>
           <p className="t-meta nums mt-6 text-paper/60">
             4Lab ·{" "}
             <time dateTime={article.date}>
@@ -133,13 +134,17 @@ export default async function ArticlePage({ params }: Props) {
           </p>
         </header>
 
-        <div className="container-lab">
-          <div className="frame">
-            <div className="frame-media aspect-[16/10] bg-paper/5 md:aspect-[2/1]">
-              <LivingImage src={article.image} alt={article.imageAlt} fill priority sizes="100vw" className="object-cover" />
+        {article.story ? (
+          <TillStory />
+        ) : (
+          <div className="container-lab">
+            <div className="frame">
+              <div className="frame-media aspect-[16/10] bg-paper/5 md:aspect-[2/1]">
+                <LivingImage src={article.image} alt={article.imageAlt} fill priority sizes="100vw" className="object-cover" />
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         <div className="container-lab py-16">
           <div className="mx-auto max-w-[680px] space-y-6 text-[18px] leading-[1.65] tracking-[-0.011em] text-paper/80">
@@ -183,7 +188,7 @@ export default async function ArticlePage({ params }: Props) {
         </ul>
       </section>
 
-      <ClosingCta plain dict={getDictionary(locale)} locale={locale} />
+      <ClosingCta dict={getDictionary(locale)} locale={locale} />
     </>
   );
 }

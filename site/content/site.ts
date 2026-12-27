@@ -5,47 +5,13 @@
 // et aux liens canoniques. À changer au moment du déploiement.
 export const SITE_URL = "https://4lab.arrioph.com";
 
-export type Phone = {
-  /** Code pays, lisible dans les deux langues. Affiche dans la colonne etroite a gauche du numero. */
-  label: string;
-  display: string;
-  href: string;
-  /**
-   * Personne a joindre sur ce numero, quand il est nominatif. Affichee sous le
-   * numero et non a la place du pays : la colonne du pays ne fait que 52px, un
-   * nom complet n'y tiendrait pas.
-   */
-  name?: string;
-};
-
-export const CONTACT: {
-  email: string;
-  city: string;
-  phones: Phone[];
-} = {
+export const CONTACT = {
   email: "a.nejmi@arrioph.com",
   city: "Casablanca, MA / Paris, FR",
-  /**
-   * Plusieurs numeros, un par ligne.
-   *
-   * `display` est la forme lisible, `href` la forme composable : un lien tel:
-   * doit etre en E.164 sans espace ni tiret, sinon certains telephones refusent
-   * d'appeler. Les deux sont separes pour ne pas avoir a nettoyer la chaine a
-   * chaque affichage, et pour eviter qu'un espace mal place casse un appel.
-   */
-  phones: [
-    // Le Maroc d'abord : c'est le marche principal, et l'adresse ci-dessus
-    // annonce Casablanca en premier.
-    // Saisi 0669866831 en composition locale ; le zero initial ne vaut qu'au
-    // Maroc, un appel depuis l'etranger ne passerait pas. La forme composable
-    // le remplace donc par l'indicatif pays.
-    { label: "MA", display: "+212 6 69 86 68 31", href: "+212669866831", name: "Ayman Nejmi" },
-    {
-      label: "FR",
-      display: "+33 6 66 11 12 91",
-      href: "+33666111291",
-      name: "El Mehdi Safraoui",
-    },
+  /** Les deux fondateurs, chacun avec son adresse. Pas de telephone sur le site. */
+  people: [
+    { name: "Ayman Nejmi", email: "a.nejmi@arrioph.com" },
+    { name: "El Mehdi Safraoui", email: "esafraoui@arrioph.com" },
   ],
 };
 

@@ -143,7 +143,6 @@ export const pagesEn = {
       "We advise whether a partnership is relevant, which model fits and where to start. If we are not the right partner, we will say so.",
     ],
     directLabel: "Email directly",
-    phoneLabel: "Phone",
     cityLabel: "Studio",
     responseLabel: "Response time",
     responseValue: "Within one business day",

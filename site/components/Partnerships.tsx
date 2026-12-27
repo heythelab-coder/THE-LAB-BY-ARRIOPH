@@ -1,6 +1,7 @@
 import Reveal from "./Reveal";
 import RevealText from "./RevealText";
 import ActionLink from "./ActionLink";
+import Scene from "./tower/Scene";
 import type { Dictionary, Locale } from "@/content/dictionary";
 
 /**
@@ -36,10 +37,15 @@ export default function Partnerships({
         {copy.models.map((model, i) => (
           <Reveal as="li" key={model.name} delay={i * 110} className="h-full">
             <div
-              className={`flex h-full flex-col rounded-[20px] border bg-surface p-6 transition-colors duration-700 md:p-9 ${
+              className={`relative flex h-full flex-col overflow-hidden rounded-[20px] border bg-surface p-6 transition-colors duration-700 md:p-9 ${
                 badge && i === 0 ? "border-paper/40" : "border-line"
               }`}
             >
+              {detailed && (
+                <div className="relative -mx-6 -mt-6 mb-8 h-[220px] md:-mx-9 md:-mt-9 md:h-[280px]">
+                  <Scene name={i ? "managed" : "advisory"} />
+                </div>
+              )}
               {badge && i === 0 && (
                 <p className="t-meta mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1 text-ink">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#2fd27a]" />

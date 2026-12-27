@@ -1,5 +1,6 @@
 import Reveal from "./Reveal";
 import RevealText from "./RevealText";
+import Signal from "./planet/Signal";
 import type { Dictionary } from "@/content/dictionary";
 
 /**
@@ -14,6 +15,10 @@ export default function Intelligence({ dict }: { dict: Dictionary }) {
       <RevealText as="h2" text={copy.title} className="t-display" stagger={40} />
       <Reveal delay={150}>
         <p className="t-lead mt-6 max-w-[58ch] text-paper/65">{copy.body}</p>
+      </Reveal>
+
+      <Reveal className="mt-10">
+        <Signal />
       </Reveal>
 
       <ul className="mt-14 grid gap-8 md:grid-cols-3">

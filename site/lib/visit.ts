@@ -181,7 +181,7 @@ export function observe(): () => void {
       }
     }
     const article = document.querySelector("article");
-    if (page?.dataset.visit === "article" && article && onPage >= RULES.article) {
+    if (page?.dataset.visit === "article" && article && onPage >= RULES.article && !article.querySelector("[data-story]")) {
       const r = article.getBoundingClientRect();
       if (line > r.top + r.height * 0.6) notice("article", { time: clock(onPage) });
     }

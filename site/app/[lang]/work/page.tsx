@@ -40,7 +40,7 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
         <WorkIndex locale={locale} allLabel={dict.work.allFilter} viewLabel={dict.work.view} />
       </section>
 
-      <ClosingCta plain dict={dict} locale={locale} />
+      <ClosingCta dict={dict} locale={locale} />
     </>
   );
 }

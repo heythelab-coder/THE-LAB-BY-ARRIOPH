@@ -71,25 +71,13 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
           <Reveal delay={150} className="mt-10">
             <div className="space-y-7 border-t border-line pt-4">
               <ContactLine label={pages.contact.directLabel}>
-                <a href={`mailto:${CONTACT.email}`} className="group t-body hover:text-paper">
-                  <span className="link-sweep">{CONTACT.email}</span>
-                </a>
-              </ContactLine>
-
-              {/* Un numero par ligne, chacun avec son pays : une liste sans
-                  repere oblige a dechiffrer l'indicatif. Quand le numero est
-                  nominatif, le nom passe sous le numero, aligne sur lui. */}
-              <ContactLine label={pages.contact.phoneLabel}>
                 <ul className="space-y-2">
-                  {CONTACT.phones.map((phone) => (
-                    <li key={phone.href} className="flex items-baseline gap-3">
-                      <span className="eyebrow w-[52px] shrink-0 text-paper/35">{phone.label}</span>
-                      <div>
-                        <a href={`tel:${phone.href}`} className="group t-body nums hover:text-paper">
-                          <span className="link-sweep">{phone.display}</span>
-                        </a>
-                        {phone.name && <p className="t-meta text-paper/50">{phone.name}</p>}
-                      </div>
+                  {CONTACT.people.map((person) => (
+                    <li key={person.email}>
+                      <a href={`mailto:${person.email}`} className="group t-body hover:text-paper">
+                        <span className="link-sweep">{person.email}</span>
+                      </a>
+                      <p className="t-meta text-paper/60">{person.name}</p>
                     </li>
                   ))}
                 </ul>

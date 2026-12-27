@@ -74,8 +74,8 @@ export default function ProfiledHome({ dict, locale }: { dict: Dictionary; local
         <Partnerships dict={d} locale={locale} badge={shown ? PROFILE_UI.recommended : undefined} />
         <Work dict={d} locale={locale} />
         <Quote dict={d} />
-        <ClosingCta dict={d} locale={locale} />
       </div>
+      <ClosingCta dict={d} locale={locale} />
     </>
   );
 }

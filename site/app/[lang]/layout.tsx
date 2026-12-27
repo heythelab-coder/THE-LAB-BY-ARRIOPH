@@ -91,7 +91,11 @@ export default async function RootLayout({
         {/* Nav et pied de page vivent dans le layout : toutes les pages en
             héritent, et la nav ne se remonte pas entre deux navigations. */}
         <Nav dict={dict} lang={locale} />
-        <main id="main">{children}</main>
+        <main id="main">
+          {children}
+          {/* L'ecran que le pied de page vient recouvrir : voir Footer. */}
+          <div aria-hidden className="h-[100svh]" />
+        </main>
         <Footer dict={dict} lang={locale} />
         <Concierge dict={dict} lang={locale} />
       </body>

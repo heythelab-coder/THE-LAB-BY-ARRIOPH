@@ -105,7 +105,7 @@ export default async function ServicePage({ params }: Props) {
         </ul>
       </section>
 
-      <ClosingCta plain dict={getDictionary(locale)} locale={locale} />
+      <ClosingCta dict={getDictionary(locale)} locale={locale} />
     </>
   );
 }

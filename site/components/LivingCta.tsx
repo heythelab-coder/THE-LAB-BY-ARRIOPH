@@ -22,7 +22,12 @@ export default function LivingCta({ href, label, lighter, last = false }: { href
     const io = new IntersectionObserver(
       ([e]) => {
         window.clearTimeout(t);
-        if (e.isIntersecting) t = window.setTimeout(() => !document.hidden && hesitated(), RULES.facing * 1000);
+        if (e.isIntersecting) t = window.setTimeout(() => {
+          // Le pied de page peut recouvrir le bouton sans qu'il quitte l'ecran.
+          const r = node.getBoundingClientRect();
+          const seen = node.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+          if (!document.hidden && seen) hesitated();
+        }, RULES.facing * 1000);
       },
       { threshold: 1 },
     );

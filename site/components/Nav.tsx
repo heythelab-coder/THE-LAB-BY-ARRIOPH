@@ -85,7 +85,7 @@ export default function Nav({ dict, lang }: { dict: Dictionary; lang: Locale }) 
     // `vt-nav` sort la nav du cliché racine pendant une transition de page :
     // identique d'une page à l'autre, elle doit rester fixe au lieu d'être
     // emportée par le volet.
-    <header data-theme={pathname?.endsWith("/community") || (pathname?.endsWith("/signals") && !scrolled) ? "dark" : undefined} className="vt-nav fixed inset-x-0 top-0 z-50 flex justify-center text-paper">
+    <header data-theme={pathname?.endsWith("/community") || (/\/(signals|services)$/.test(pathname ?? "") && !scrolled) ? "dark" : undefined} className="vt-nav fixed inset-x-0 top-0 z-50 flex justify-center text-paper">
       {/* Le wrapper porte la largeur max. La pilule anime donc sa max-width
           de 100% vers une valeur fixe, sans temps mort en début d'animation. */}
       <div className="flex w-full max-w-[1440px] justify-center">

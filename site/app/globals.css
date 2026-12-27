@@ -546,3 +546,44 @@ html[data-cursor="custom"] [data-cursor="view"][data-cursor-label] * {
   border-radius: 10px;
   animation: noticed 3.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ---------- Le logotype du pied de page (components/Wordmark.tsx) ---------- */
+.wordmark-letter { fill: rgb(var(--fg)); cursor: pointer; transition: fill 1400ms ease-out; }
+@media (hover: hover) { .wordmark-letter:hover { fill: var(--paint); transition-duration: 160ms; } }
+
+/* ---------- La tour de la page Services (components/tower) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tower-after { animation: tower-after 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+/* La corde a linge des engagements : chaque tissu pend un peu plus bas au milieu. */
+@media (min-width: 768px) {
+  .tower-cloth[data-sag="0"] { --sag: 0px; }
+  .tower-cloth[data-sag="1"] { --sag: 16px; }
+  .tower-cloth[data-sag="2"] { --sag: 22px; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .tower-cloth {
+    transform-origin: 50% 0;
+    animation: tower-sway 4.6s ease-in-out var(--d) infinite;
+  }
+  .tower-cloth:hover p { animation: tower-gust 1.4s ease-out; }
+  .tower-cloth p { transform-origin: 50% 0; }
+}
+@keyframes tower-sway {
+  0%, 100% { transform: rotate(-1.4deg) skewX(1deg); }
+  50% { transform: rotate(1.4deg) skewX(-1deg); }
+}
+@keyframes tower-gust {
+  20% { transform: rotate(-7deg) skewX(5deg); }
+  50% { transform: rotate(5deg) skewX(-3deg); }
+  78% { transform: rotate(-2deg); }
+}
+@keyframes tower-after {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* ---------- Le chamboule-tout de la page Approche (components/planet/Cans.tsx) ---------- */
+.can { transition: transform 700ms cubic-bezier(0.3, 0, 0.3, 1.25); }
+.can:not(.can-down):hover { transform: rotate(-3deg) translateY(-3px); }
+.can-down { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.8); }
+@media (prefers-reduced-motion: reduce) { .can { transition: none; } }

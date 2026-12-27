@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { FlockHeader } from "@/components/PageHeader";
-import Reveal from "@/components/Reveal";
-import RevealText from "@/components/RevealText";
+import Planet from "@/components/planet/Planet";
+import Cans from "@/components/planet/Cans";
 import Founders from "@/components/Founders";
 import Intelligence from "@/components/Intelligence";
-import StepList from "@/components/StepList";
 import Faq from "@/components/Faq";
 import ClosingCta from "@/components/ClosingCta";
 import { getDictionary, locales, resolveLocale } from "@/content/dictionary";
@@ -32,8 +30,8 @@ export async function generateMetadata({
 }
 
 /**
- * Page Approche (l'adresse reste `/studio`) : ce qu'on croit, la methode avec
- * un exemple suivi, notre rapport a l'IA, puis les questions.
+ * Page Approche (l'adresse reste `/studio`) : le tour de la planete (ce qu'on
+ * croit, puis la methode), ce qu'on remet en cause, les fondateurs, l'IA.
  */
 export default async function StudioPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -43,61 +41,35 @@ export default async function StudioPage({ params }: { params: Promise<{ lang: s
 
   return (
     <>
-      <FlockHeader title={copy.title} intro={copy.intro} />
+      <Planet
+        title={copy.title}
+        intro={copy.intro}
+        stops={[
+          ...copy.principles.map((item, i) => ({ group: i ? undefined : copy.principlesTitle, title: item.label, body: item.body })),
+          ...dict.process.steps.map((step, i) => ({
+            group: i ? undefined : dict.process.title,
+            title: step.title,
+            body: step.body,
+            exampleLabel: dict.process.exampleLabel,
+            example: step.example,
+          })),
+        ]}
+      />
 
-      <section className="section container-lab">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Reveal className="border-t border-line pt-4">
-              <p className="eyebrow">{copy.principlesEyebrow}</p>
-            </Reveal>
-            <RevealText
-              as="h2"
-              text={copy.principlesTitle}
-              className="t-display mt-6"
-              stagger={40}
-            />
-
-            <Reveal delay={150} className="mt-10">
-              <p className="t-meta text-paper/55">{copy.challengeLabel}</p>
-              <ul className="mt-4 flex max-w-[480px] flex-wrap gap-2">
-                {copy.challenges.map((item) => (
-                  <li key={item} className="t-meta rounded-full border border-line px-3.5 py-1.5 text-paper/80">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            {/* Le partenariat est annonce ici plutot qu'en tete de page : c'est
-                une precision sur la maniere de travailler, pas l'identite du
-                studio. */}
-            <Reveal delay={200} className="mt-10 border-t border-line pt-4">
-              <p className="eyebrow">{copy.partnerLabel}</p>
-              <p className="t-prose mt-4 max-w-[46ch] text-paper/60">{copy.partnerBody}</p>
-            </Reveal>
-          </div>
-
-          <div className="md:col-span-6 md:col-start-7">
-            <ul className="border-t border-line">
-              {copy.principles.map((principle, index) => (
-                <Reveal as="li" key={principle.label} delay={index * 70}>
-                  <div className="border-b border-line py-6">
-                    <p className="t-h3">{principle.label}</p>
-                    <p className="t-prose mt-2 max-w-[52ch] text-paper/55">{principle.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
+      <section className="container-lab grid items-center gap-12 py-20 md:grid-cols-12 md:gap-8 md:py-28">
+        <div className="md:col-span-7">
+          <Cans label={copy.challengeLabel} items={copy.challenges} />
+        </div>
+        <div className="md:col-span-4 md:col-start-9">
+          <h2 className="t-h2">{copy.partnerLabel}</h2>
+          <p className="t-prose mt-4 max-w-[46ch] text-paper/70">{copy.partnerBody}</p>
         </div>
       </section>
 
       <Founders copy={copy.founders} />
-      <StepList dict={dict} />
       <Intelligence dict={dict} />
       <Faq dict={dict} />
-      <ClosingCta plain dict={dict} locale={locale} />
+      <ClosingCta dict={dict} locale={locale} />
     </>
   );
 }

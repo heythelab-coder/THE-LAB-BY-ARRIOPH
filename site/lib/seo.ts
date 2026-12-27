@@ -46,12 +46,11 @@ export const organizationLd = {
       slogan: "The living internet agency",
       description: "Digital agency based in Casablanca and Paris.",
       email: CONTACT.email,
-      telephone: CONTACT.phones[0].href,
       address: [
         { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
         { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
       ],
-      founder: CONTACT.phones.map((phone) => ({ "@type": "Person", name: phone.name })),
+      founder: CONTACT.people.map((person) => ({ "@type": "Person", name: person.name })),
     },
     {
       "@type": "WebSite",

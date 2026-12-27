@@ -96,7 +96,8 @@ export default function Concierge({ dict, lang }: { dict: Dictionary; lang: Loca
     const seen = localStorage.getItem(SEEN);
     const t = window.setTimeout(() => {
       setReady(true);
-      if (!seen) setBubble(true);
+      // Un recit anime ([data-story]) se regarde sans rien par-dessus.
+      if (!seen && !document.querySelector("[data-story]")) setBubble(true);
     }, 3000);
     return () => window.clearTimeout(t);
   }, []);
